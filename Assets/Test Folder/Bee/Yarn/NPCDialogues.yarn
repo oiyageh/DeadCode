@@ -217,3 +217,22 @@ Penny: Mhm!
 You: Okay.
 <<deactivate_npc NPCManager>>
 ===
+title: Rosaline_Return
+---
+Rosaline: Sorry, I took longer than I thought I would.
+Rosaline: Nothing crazy happened while I was away, right?
+You: Russell came by. 
+Rosaline: I missed him?
+You: I guess so. We talked for a bit. He's a really nice guy.
+You: I feel bad about the way I treated Penny.
+Rosaline: Yeah, you're mean.
+You: Not funny. I really do feel bad.
+You: I was just so stressed about staying on top of things around here.
+Rosaline: Don't feel bad about trying to keep your job.
+Rosaline: But if you really feel that bad, go make amends.
+Rosaline: I'll cover for you for a few minutes.
+You: Fair trade.
+You: Thanks, Rosaline.
+<<rosaline_complete NPCManager>>
+
+===

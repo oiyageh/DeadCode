@@ -28,6 +28,12 @@ public class NPCManager : MonoBehaviour
         currentNPC.SetActive(false);
     }
 
+    [YarnCommand("rosaline_complete")]
+    public void RosalineReturnCompleted()
+    {
+        ShowTask("Go make up with Penny.");
+    }
+
     [YarnCommand("completed_task")]
     public void CompleteTask()
     {
@@ -37,16 +43,21 @@ public class NPCManager : MonoBehaviour
 
     if (currentNPC == Penny.gameObject)
     {
-        Invoke("RosalineTask", 35f);
+        Invoke("RosalineTask", 10f);
     }
 
     else if (currentNPC == Rosaline.gameObject)
     {
-        Invoke("AlcoholicTask", 30f);
+        Invoke("AlcoholicTask", 10f);
     }
     else if (currentNPC == Alcoholic.gameObject)
     {
-        Invoke("RussellTask", 60f);
+        Invoke("RussellTask", 10f);
+    }
+
+    else if (currentNPC == Russell.gameObject)
+    {
+        Invoke("RosalineReturn", 10f);
     }
 
      Debug.Log("task complete");
@@ -122,5 +133,12 @@ void RussellTask()
         activeTasks++;
         ShowTask("Someone is at the bar.");
     }
+
+void RosalineReturn()
+{
+    Rosaline.gameObject.SetActive(true);
+    Rosaline.ReturnDialogueActive = true;
+    ShowTask("Rosaline is back from her break.");
+}
 }
 }

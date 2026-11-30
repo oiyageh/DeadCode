@@ -6,6 +6,8 @@ public class Interactable : MonoBehaviour
     public string idleNode;
     public string taskNode;
     public string completedNode;
+    public string returnNode;
+    public bool ReturnDialogueActive = false;
 
     public bool ActiveTask = false;
     public bool TaskComplete = false;
@@ -28,6 +30,11 @@ public class Interactable : MonoBehaviour
                 return;
 
             string node = idleNode;
+            if (ReturnDialogueActive)
+            {
+                node = returnNode;
+                ReturnDialogueActive = false;
+            }
 
             if (ActiveTask)
                 node = taskNode;
