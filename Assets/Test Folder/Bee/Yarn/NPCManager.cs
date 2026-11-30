@@ -32,9 +32,25 @@ public class NPCManager : MonoBehaviour
     public void CompleteTask()
     {
     currentNPC.GetComponent<Interactable>().TaskComplete = true;
-    currentNPC.GetComponent<Interactable>().ActiveTask = false;
-    Debug.Log("Current NPC's task has been completed.");
+    currentNPC.GetComponent<Interactable>().TaskComplete = false;
     activeTasks--;
+
+    if (currentNPC == Penny.gameObject)
+    {
+        Invoke("RosalineTask", 35f);
+    }
+
+    else if (currentNPC == Rosaline.gameObject)
+    {
+        Invoke("AlcoholicTask", 30f);
+    }
+    else if (currentNPC == Alcoholic.gameObject)
+    {
+        Invoke("RussellTask", 60f);
+    }
+
+     Debug.Log("task complete");
+
     }
 
     [YarnCommand("reset_text")]
@@ -57,60 +73,54 @@ void ShowTask(string message)
 
     void Start()
     {   
-         activeTasks++;
-
         dialogueRunner = FindFirstObjectByType<DialogueRunner>();
 
         Penny.ActiveTask = true;
-
-        if (pennyComplete = true)
-        {
-        Invoke("RosalineTask", 35f);
-        }
+        activeTasks++;
 
     }
 
-    void RosalineTask()
-    {   Debug.Log("Rosaline wants something.");
-
-         if (dialogueRunner.IsDialogueRunning)
-            {
-                Invoke("RosalineTask", 1f);
-            }
-            else
-            {
+   void RosalineTask()
+{
+    if (dialogueRunner.IsDialogueRunning)
+    {
+        Invoke("RosalineTask", 1f);
+    }
+    else
+    {
         Rosaline.ActiveTask = true;
-                activeTasks++;
+        activeTasks++;
         ShowTask("It seems like Rosaline wants something.");
-        Invoke ("AlcoholicTask", 30f);
-            }
     }
+}
 
-    void AlcoholicTask()
-    {   Debug.Log("Someone wants something.");
-               if (dialogueRunner.IsDialogueRunning)
-            {
-                Invoke("AlcoholicTask", 1f);
-            }
+void AlcoholicTask()
+{
+    if (dialogueRunner.IsDialogueRunning)
+    {
+        Invoke("AlcoholicTask", 1f);
+    }
+    else
+    {
         Alcoholic.gameObject.SetActive(true);
         Alcoholic.ActiveTask = true;
-                activeTasks++;
+        activeTasks++;
         ShowTask("Something is happening at the bar.");
-
-        Invoke ("RussellTask", 60f);
     }
+}
 
-    void RussellTask()
+void RussellTask()
+{
+    if (dialogueRunner.IsDialogueRunning)
     {
-        Debug.Log("Russell wants something.");
-        if (dialogueRunner.IsDialogueRunning)
-        {
-            Invoke("RussellTask", 1f);
-        }
-          activeTasks++;
-            ShowTask("Someone is at the bar.");
-
+        Invoke("RussellTask", 1f);
+    }
+    else
+    {
         Russell.gameObject.SetActive(true);
         Russell.ActiveTask = true;
+        activeTasks++;
+        ShowTask("Someone is at the bar.");
     }
+}
 }
