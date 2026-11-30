@@ -38,7 +38,7 @@ public class NPCManager : MonoBehaviour
     public void CompleteTask()
     {
     currentNPC.GetComponent<Interactable>().TaskComplete = true;
-    currentNPC.GetComponent<Interactable>().TaskComplete = false;
+    currentNPC.GetComponent<Interactable>().ActiveTask = false;
     activeTasks--;
 
     if (currentNPC == Penny.gameObject)
@@ -133,12 +133,12 @@ void RussellTask()
         activeTasks++;
         ShowTask("Someone is at the bar.");
     }
+}
 
 void RosalineReturn()
 {
     Rosaline.gameObject.SetActive(true);
     Rosaline.ReturnDialogueActive = true;
     ShowTask("Rosaline is back from her break.");
-}
 }
 }

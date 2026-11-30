@@ -7,10 +7,15 @@ public class Interactable : MonoBehaviour
     public string taskNode;
     public string completedNode;
     public string returnNode;
+
+    //for now, this is just for rosaline's dialogue after she completes her break
     public bool ReturnDialogueActive = false;
 
+    //this keeps track of the NPC's tasks
     public bool ActiveTask = false;
     public bool TaskComplete = false;
+
+    //prevents idle dialogue from repeating itself
     public bool idlePlayed = false;
 
     private NPCManager npcManager;
@@ -25,22 +30,25 @@ public class Interactable : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             npcManager.SetNPC(gameObject);
-
+            //prevents dialogue from playing for no reason
             if (idlePlayed && !ActiveTask && !TaskComplete)
                 return;
 
             string node = idleNode;
-            if (ReturnDialogueActive)
-            {
-                node = returnNode;
-                ReturnDialogueActive = false;
-            }
 
-            if (ActiveTask)
-                node = taskNode;
-
-            if (TaskComplete)
-                node = completedNode;
+        if (ReturnDialogueActive)
+        {
+            node = returnNode;
+            ReturnDialogueActive = false;
+        }
+        else if (ActiveTask)
+        {
+            node = taskNode;
+        }
+        else if (TaskComplete)
+        {
+            node = completedNode;
+        }
 
             if (!string.IsNullOrEmpty(node))
             {

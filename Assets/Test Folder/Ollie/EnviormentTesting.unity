@@ -1036,6 +1036,8 @@ MonoBehaviour:
   idleNode: Tom
   taskNode: 
   completedNode: 
+  returnNode: 
+  ReturnDialogueActive: 0
   ActiveTask: 0
   TaskComplete: 0
   idlePlayed: 0
@@ -3317,6 +3319,10 @@ PrefabInstance:
     - target: {fileID: 8616623156015922627, guid: 0a300b33930e4450c83f5f4b689d0b60, type: 3}
       propertyPath: taskNode
       value: Rosaline_Task
+      objectReference: {fileID: 0}
+    - target: {fileID: 8616623156015922627, guid: 0a300b33930e4450c83f5f4b689d0b60, type: 3}
+      propertyPath: returnNode
+      value: Rosaline_Return
       objectReference: {fileID: 0}
     - target: {fileID: 8664217007396419022, guid: 0a300b33930e4450c83f5f4b689d0b60, type: 3}
       propertyPath: m_LocalScale.x
@@ -8723,6 +8729,8 @@ MonoBehaviour:
   idleNode: 
   taskNode: Alcoholic
   completedNode: 
+  returnNode: 
+  ReturnDialogueActive: 0
   ActiveTask: 0
   TaskComplete: 0
   idlePlayed: 0

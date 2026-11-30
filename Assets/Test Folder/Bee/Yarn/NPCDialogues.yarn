@@ -96,13 +96,22 @@ title: Russell
 ---
 <<reset_text NPCManager>>
 
-Russell: Hey there.
+You: Sorry, I hope I didn't keep you waiting.
+Russell: Not at all.
+Russell: Well, I've actually been waiting for a few minutes, but it seemed like you were...
+Russell: Um, busy, over here.
+You: (Oh. He totally thinks I was talking to myself...)
 Russell: Rosaline not here today?
 -> She'll be right back.
 -> She's smoking.
 You: I'm, uh... filling in, in the meantime.
 You: Should only be a few minutes.
-Russell: Are you even old enough to serve drinks?
+Russell: Casey, right?
+Russell: I'm Russell. I don't think we've ever been introduced.
+Russell: I'll bet you know my daughter, though. She's always running around here.
+You: Penny...
+Russell: Bingo.
+Russell: So, Casey, are you even old enough to serve drinks?
 You: Sure. Unless you're a cop.
 Russell: Ha, no chance.
 Russell: I'll go easy on you, then.
@@ -111,9 +120,7 @@ Russell: I'll have a vodka soda.
 You: Here you go. I did my best.
 Russell: Hard to mess it up.
 Russell: Thanks. 
-You: You're Penny's dad? I don't think I've seen you around.
-
-// before this point, penny will have brought up her father in passing
+You: For as much as Penny's in here, I don't think I've seen you around.
 Russell: You would've if you were at the bar more often.
 Russell: I hope Penny isn't giving you much trouble.
 -> Not at all.
@@ -121,8 +128,9 @@ Russell: I hope Penny isn't giving you much trouble.
 -> A little...
 Russell: She's just a bit lonely.
 Russell: Feels bad, you know? That I can't give her the attention she needs.
-Russell: Ever since...
-Russell: Ah, I'm sure you get it. We're all struggling.
+Russell: These past few years have been tough.
+Russell: Ah, I'm sure you get it. We're all struggling. 
+Russell: We all lost something. Or someone. Right?
 Russell: My wife was the more attentive one, you know? More cut out to be a parent than I am.
 Russell: It's been hard to find work. With most places still being closed down and all.
 Russell: Work that pays the bills, anyways...
@@ -140,8 +148,20 @@ Russell: I hope it all works out.
 You: Me too.
 Russell: Well, what I meant to tell you--
 Russell: Thanks for being patient with my kid, Casey.
-(hi the game ends here for now)
+You: (I haven't been patient at all. I feel terrible.)
+You: Yeah, um... you're welcome.
+You: I'm sorry about your wife. 
+Russell: I appreciate that.
+Russell: I won't keep you from your work any longer. Thanks for the drink.
+Russell: Here's a tip.
+(Russell hands you a few dollars and some change.)
+(You consider handing it back to him, and then--)
+Ring!
+Russell: Ah, that's my phone. I better take it.
+Russell: See you around, Casey.
 <<deactivate_npc NPCManager>>
+<<completed_task NPCManager>>
+
 
 
 
@@ -217,6 +237,48 @@ Penny: Mhm!
 You: Okay.
 <<deactivate_npc NPCManager>>
 ===
+title: Penny_3
+---
+Penny: Casey, Casey!
+Penny: Do you wanna play this game with me?
+You: I'm really busy, Penny.
+Penny: Really? I saw you playing pong a minute ago...
+You: That was...
+You: I was just making sure the machine worked, alright?
+Penny: But I saw--
+Penny: Come on, please?
+You: Penny, I said I can't.
+You: Please, just-- find something else to do.
+Penny: Oh.
+Penny: ...Okay. 
+Penny: I'm sorry.
+===
+title: Penny_Game
+---
+You: Hey, Penny...
+Penny: ...*sniff*...
+You: I'm really sorry.
+You: Seriously, I shouldn't have snapped at you.
+You: Working just gets me stressed out. 
+You: It's not your fault.
+You: Um, if you still wanted, we could play something together?
+Penny: ...Are you sure? You're not mad at me?
+(You hold up the quarters Russell gave you.)
+You: Positive. Look, it's on me.
+Penny: You don't get to play for free?
+You: No. I'd never get anything done.
+You: Actually, when I was your age, I was always in here.
+You: They practically had to kick me out at the end of the day.
+Penny: You always look pretty happy to leave, now...
+You: You'll be happy to leave anywhere that makes you clean toilets.
+(Penny laughs. You slide a quarter into the machine.)
+(game here)
+You: You were kicking my ass.
+Penny: Bad word.
+You: From me? Never!
+Penny: Haha! It's okay. I won't tell. 
+
+===
 title: Rosaline_Return
 ---
 Rosaline: Sorry, I took longer than I thought I would.
@@ -229,7 +291,18 @@ Rosaline: Yeah, you're mean.
 You: Not funny. I really do feel bad.
 You: I was just so stressed about staying on top of things around here.
 Rosaline: Don't feel bad about trying to keep your job.
-Rosaline: But if you really feel that bad, go make amends.
+Rosaline: But if I'm being honest with you, I don't think it's worth breaking your back for this place.
+Rosaline: If we can't fix this alcohol issue, we're really going to go out of business.
+Rosaline: There's enough working against us already. 
+Rosaline: Hardly anyone in this town has money to spend on things like arcades anymore.
+Rosaline: Even if they did, why come here?
+Rosaline: Everything breaks all the time, and it still smells waterlogged.
+Rosaline: I've already started applying to jobs out of town. It doesn't look good for us.
+You: Don't scare me.
+Rosaline: I'm not trying to scare you, Casey.
+Rosaline: I'm being realistic. Nothing lasts forever.
+Rosaline: We were lucky to be able to reopen after the storm to begin with.
+Rosaline: So if you really feel that bad, go make amends.
 Rosaline: I'll cover for you for a few minutes.
 You: Fair trade.
 You: Thanks, Rosaline.
