@@ -28,11 +28,23 @@ public class NPCManager : MonoBehaviour
         currentNPC.SetActive(false);
     }
 
+    //for when rosaline gets back from her breal
     [YarnCommand("rosaline_complete")]
     public void RosalineReturnCompleted()
     {
         ShowTask("Go make up with Penny.");
     }
+
+    [YarnCommand("penny_stage")]
+    public void StageUp()
+    {
+        if (Penny.pennyStage < 4)
+        {
+        Penny.pennyStage++;
+        Penny.gameObject.SetActive(true);
+        }
+    }
+
 
     [YarnCommand("completed_task")]
     public void CompleteTask()
@@ -41,12 +53,7 @@ public class NPCManager : MonoBehaviour
     currentNPC.GetComponent<Interactable>().ActiveTask = false;
     activeTasks--;
 
-    if (currentNPC == Penny.gameObject)
-    {
-        Invoke("RosalineTask", 10f);
-    }
-
-    else if (currentNPC == Rosaline.gameObject)
+    if (currentNPC == Rosaline.gameObject)
     {
         Invoke("AlcoholicTask", 10f);
     }
@@ -64,6 +71,8 @@ public class NPCManager : MonoBehaviour
 
     }
 
+
+
     [YarnCommand("reset_text")]
     public void TextReset()
     {
@@ -75,6 +84,9 @@ public class NPCManager : MonoBehaviour
     {
         pennyComplete = true;
         Debug.Log("penny has been spoken to");
+    {
+        Invoke("RosalineTask", 10f);
+    }
     }
 
 void ShowTask(string message)
@@ -88,7 +100,6 @@ void ShowTask(string message)
 
         Penny.ActiveTask = true;
         activeTasks++;
-
     }
 
    void RosalineTask()
@@ -137,8 +148,16 @@ void RussellTask()
 
 void RosalineReturn()
 {
-    Rosaline.gameObject.SetActive(true);
-    Rosaline.ReturnDialogueActive = true;
-    ShowTask("Rosaline is back from her break.");
+    if (dialogueRunner.IsDialogueRunning)
+    {
+        Invoke("RosalineReturn", 1f);
+    }
+    else
+    {
+        Rosaline.gameObject.SetActive(true);
+        Rosaline.TaskComplete = false;
+        Rosaline.ReturnDialogueActive = true;
+        ShowTask("Rosaline is back from her break.");
+    }
 }
 }

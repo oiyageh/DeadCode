@@ -61,6 +61,7 @@ Rosaline: I wanna smoke. Mind watching the bar for a few?
        Rosaline: The ingredients for each drink are listed on the menu, so...
        Rosaline: If anyone orders anything, just look at that.
 Rosaline: Thanks, kid. Be right back.
+<<penny_stage NPCManager>>
 <<completed_task NPCManager>>
 <<deactivate_npc NPCManager>>
 ===
@@ -190,6 +191,7 @@ You: (She's so drunk, maybe I can get away with lying to her.)
 Oh, damn. I'm really that drunk?
 ...Okay. I'll go.
 But I'll be back. 
+<<penny_stage NPCManager>>
 <<completed_task NPCManager>>
 <<deactivate_npc NPCManager>>
 ===
@@ -236,6 +238,8 @@ You: ...You sure?
 Penny: Mhm!
 You: Okay.
 <<deactivate_npc NPCManager>>
+<<completed_task NPCManager>>
+
 ===
 title: Penny_3
 ---
@@ -252,6 +256,10 @@ You: Please, just-- find something else to do.
 Penny: Oh.
 Penny: ...Okay. 
 Penny: I'm sorry.
+<<deactivate_npc NPCManager>>
+<<completed_task NPCManager>>
+
+
 ===
 title: Penny_Game
 ---
@@ -277,6 +285,9 @@ You: You were kicking my ass.
 Penny: Bad word.
 You: From me? Never!
 Penny: Haha! It's okay. I won't tell. 
+(dialogue incomplete)
+<<deactivate_npc NPCManager>>
+
 
 ===
 title: Rosaline_Return
@@ -306,6 +317,7 @@ Rosaline: So if you really feel that bad, go make amends.
 Rosaline: I'll cover for you for a few minutes.
 You: Fair trade.
 You: Thanks, Rosaline.
+<<penny_stage NPCManager>>
 <<rosaline_complete NPCManager>>
 
 ===

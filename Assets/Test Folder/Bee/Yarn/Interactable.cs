@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using Yarn.Unity;
 
@@ -7,6 +8,10 @@ public class Interactable : MonoBehaviour
     public string taskNode;
     public string completedNode;
     public string returnNode;
+
+    //array of penny's many dialogues
+    public string[] pennyNodes = { "Penny_1", "Penny_2", "Penny_3", "Penny_Game" };
+    public int pennyStage = 1;
 
     //for now, this is just for rosaline's dialogue after she completes her break
     public bool ReturnDialogueActive = false;
@@ -30,25 +35,32 @@ public class Interactable : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             npcManager.SetNPC(gameObject);
+
             //prevents dialogue from playing for no reason
-            if (idlePlayed && !ActiveTask && !TaskComplete)
+            if (idlePlayed && !ActiveTask && !TaskComplete && !ReturnDialogueActive && gameObject != npcManager.penny)
                 return;
 
             string node = idleNode;
 
-        if (ReturnDialogueActive)
-        {
-            node = returnNode;
-            ReturnDialogueActive = false;
-        }
-        else if (ActiveTask)
-        {
-            node = taskNode;
-        }
-        else if (TaskComplete)
-        {
-            node = completedNode;
-        }
+            if (gameObject == npcManager.penny)
+            {
+                node = pennyNodes[pennyStage - 1];
+            }
+            else if (ReturnDialogueActive)
+            {
+                node = returnNode;
+                ReturnDialogueActive = false;
+                TaskComplete = false;
+                idlePlayed = true;
+            }
+            else if (ActiveTask)
+            {
+                node = taskNode;
+            }
+            else if (TaskComplete)
+            {
+                node = completedNode;
+            }
 
             if (!string.IsNullOrEmpty(node))
             {
