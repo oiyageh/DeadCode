@@ -141,7 +141,6 @@ public class PrizeMiniGame : MonoBehaviour
             RaycastHit hitInfo;
             if(Physics.Raycast(mouseDirection,out hitInfo, 20f, prizeLayer))
             {
-                SceneManager.UnloadScene("PrizeGame"); // for playtesting.
                 playerEnded = true;
                 if (hitInfo.transform.GetComponent<PrizeContainer>().thisPrize.name == requestedPrize.name)
                 {

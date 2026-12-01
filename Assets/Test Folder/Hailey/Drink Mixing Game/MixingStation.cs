@@ -38,7 +38,8 @@ public class MixingStation : MonoBehaviour
 
         if (hasAllIngredients)
         {
-            Debug.Log("Recipe complete! Dish is ready.");
+            Debug.Log("Ingredients in! Drink is ready to mix.");
+
             // Trigger success effect (e.g., particle effect, sound, or UI feedback)
         }
     }
