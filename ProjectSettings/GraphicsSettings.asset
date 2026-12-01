@@ -37,7 +37,7 @@ GraphicsSettings:
   m_PreloadedShaders: []
   m_PreloadShadersBatchTimeLimit: -1
   m_GraphicsStateCollection: {fileID: 0}
-  m_CollectionStartupAction: 0
+  m_CollectionStartupAction: 1
   m_TraceSavePath: TracedCollection
   m_TraceSendToEditor: 1
   m_AdditionalWarmupCollections: []
@@ -77,4 +77,4 @@ GraphicsSettings:
   m_LogWhenShaderIsCompiled: 0
   m_LightProbeOutsideHullStrategy: 0
   m_CameraRelativeLightCulling: 1
-  m_CameraRelativeShadowCulling: 0
+  m_CameraRelativeShadowCulling: 1
