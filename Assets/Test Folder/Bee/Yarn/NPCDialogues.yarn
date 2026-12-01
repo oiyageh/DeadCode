@@ -1,25 +1,4 @@
-﻿title: NPC1
----
-Kid: Hey, you!
-Kid: What took you so long? 
-Kid: I've got my tickets. I wanna get a prize.
- -> Okay, okay...
- <<start_prizes>>
- Kid: Thanks!
-<<deactivate_npc NPCManager>>
-
-===
-
-title: NPC2
----
-NPC2: This machine doesn't work.
-NPC2: Don't you have a mechanic for this sort of thing?
-You: No, I'm sorry. It's just me.
-NPC2: Still? 
-You: I'll take a look at it. Give me one second. 
-<<deactivate_npc NPCManager>>
-
-===
+﻿
 title: Rosaline_Idle
 ---
 Rosaline: Hey, Casey.
@@ -237,6 +216,7 @@ Penny: Nope. All good!
 You: ...You sure?
 Penny: Mhm!
 You: Okay.
+<<penny_2_complete NPCManager>>
 <<deactivate_npc NPCManager>>
 <<completed_task NPCManager>>
 
@@ -256,6 +236,7 @@ You: Please, just-- find something else to do.
 Penny: Oh.
 Penny: ...Okay. 
 Penny: I'm sorry.
+<<penny_3_complete NPCManager>>
 <<deactivate_npc NPCManager>>
 <<completed_task NPCManager>>
 
@@ -263,6 +244,7 @@ Penny: I'm sorry.
 ===
 title: Penny_Game
 ---
+<<reset_text NPCManager>>
 You: Hey, Penny...
 Penny: ...*sniff*...
 You: I'm really sorry.

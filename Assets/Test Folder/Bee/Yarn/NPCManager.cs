@@ -45,6 +45,20 @@ public class NPCManager : MonoBehaviour
         }
     }
 
+    [YarnCommand("penny_2_complete")]
+    public void InvokeDrunk()
+    {
+        Invoke("AlcoholicTask", 10f);
+        Debug.Log("someone will visit the bar soon");
+    }
+
+       [YarnCommand("penny_3_complete")]
+    public void InvokeRussell()
+    {
+        Invoke("RussellTask", 10f);
+        Debug.Log("russell's task will start soon");
+    }
+
 
     [YarnCommand("completed_task")]
     public void CompleteTask()
@@ -53,18 +67,23 @@ public class NPCManager : MonoBehaviour
     currentNPC.GetComponent<Interactable>().ActiveTask = false;
     activeTasks--;
 
-    if (currentNPC == Rosaline.gameObject)
-    {
-        Invoke("AlcoholicTask", 10f);
-    }
-    else if (currentNPC == Alcoholic.gameObject)
-    {
-        Invoke("RussellTask", 10f);
-    }
+   // if (currentNPC == Rosaline.gameObject)
+   // {
+ //       Invoke("AlcoholicTask", 10f);
+     //   Debug.Log("someone will visit the bar soon");
+//
+ //   }
+  //  else if (currentNPC == Alcoholic.gameObject)
+ //   {
+      //  Invoke("RussellTask", 10f);
+  //      Debug.Log("russell's task will start soon");
+    //    }
 
-    else if (currentNPC == Russell.gameObject)
+     if (currentNPC == Russell.gameObject)
     {
         Invoke("RosalineReturn", 10f);
+        Debug.Log("rosaline will be back soon");
+
     }
 
      Debug.Log("task complete");
@@ -101,6 +120,7 @@ void ShowTask(string message)
         Penny.ActiveTask = true;
         activeTasks++;
     }
+
 
    void RosalineTask()
 {
