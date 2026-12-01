@@ -5,9 +5,10 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using Yarn.Unity;
+using UnityEngine.EventSystems;
 [System.Serializable]
 public class PrizeSender : UnityEvent<Prize> { }
-public class PrizeMiniGame : MonoBehaviour
+public class PrizeMiniGame : MonoBehaviour 
 {
     
     [SerializeField] private List<Prize> PrizeList;
@@ -32,24 +33,12 @@ public class PrizeMiniGame : MonoBehaviour
     [Header("Events")]
     [SerializeField] private minigameEvents events;
 
-    [System.Serializable]
-    public struct cameraVariables
-    {
-        public CamController mainCameraController;
-        public Transform aimTransform;
-        public bool GizmosOn;
-        public float gizmoRadius;
-    }
-
-    [Header("Camera Variables")]
-    public cameraVariables camVariables;
-
     private Prize requestedPrize;
 
     private bool miniGameStarted = false;
     private bool playerEnded = false;
 
-    [Header("Playtesting")]
+    [Header("Text")]
 
     public TextMeshProUGUI text;
 
@@ -58,28 +47,7 @@ public class PrizeMiniGame : MonoBehaviour
     {
         miniGameStarted = false;
         playerEnded = false;
-
-        if(camVariables.mainCameraController == null)
-        {
-            camVariables.mainCameraController = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<CamController>();
-            if(camVariables.mainCameraController == null)
-            {
-                Debug.Log("ERROR: No Main Camera found.");
-            }
-        }
-
-        if(camVariables.aimTransform == null)
-        {
-            camVariables.aimTransform = GameObject.FindGameObjectWithTag("AimTransform").transform;
-            if (camVariables.aimTransform == null)
-            {
-                Debug.Log("ERROR: No aim Transform found.");
-            }
-        }
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
     }
-
     [ContextMenu("Test Start Minigame")]
     [YarnCommand("StartMinigame")]
     public void StartGame()
@@ -104,22 +72,16 @@ public class PrizeMiniGame : MonoBehaviour
     {
         //Prize minigame steps:
         //Ask for a specific prize
-        //Player must turn around and click on one prize
         //If player clicks wrong prize, return angry
         //If player clicks right prize, Do Event
         playerEnded = false;
         events.OnMinigameStart?.Invoke();
         Debug.Log("Minigame Started");
-        yield return new WaitForSeconds(delays.timeBeforeCharacterAsk);
-
         requestedPrize = GetRandomPrize();
         Debug.Log(requestedPrize);
         events.OnPrizeRequested?.Invoke(requestedPrize);
         text.text = requestedPrize.ToString(); //this is for playtesting
         Debug.Log("Prize Requested");
-        yield return new WaitForSeconds(delays.timeBeforePlayerTurn);
-        camVariables.mainCameraController.TurnToFace(camVariables.aimTransform);
-        Debug.Log("Player Turned");
 
         //Waiting for player to select an object
         
@@ -162,20 +124,6 @@ public class PrizeMiniGame : MonoBehaviour
     public Prize GetRandomPrize()
     {
         return PrizeList[Random.Range(0, PrizeList.Count)];
-    }
-
-    public void OnDrawGizmos()
-    {
-        if (camVariables.GizmosOn == false) return;
-        if (camVariables.gizmoRadius <= 0f) return;
-
-        Gizmos.color = new Color(0, 255, 0, 1);
-        Gizmos.DrawWireSphere(camVariables.mainCameraController.GetCam().position, camVariables.gizmoRadius);
-
-        if (camVariables.aimTransform == null) return;
-        Gizmos.color = new Color(0, 0, 255, 1);
-        Gizmos.DrawLine(camVariables.mainCameraController.GetCam().position, camVariables.aimTransform.position);
-        Gizmos.DrawWireSphere(camVariables.aimTransform.position, camVariables.gizmoRadius);
     }
 }
 
