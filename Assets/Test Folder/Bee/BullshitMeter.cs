@@ -10,6 +10,7 @@ public class BullshitMeter : MonoBehaviour
     [Header("Meter Settings")]
     public Slider slider;
 
+    public TMPro.TMP_Text taskCountText;
     public float maxProblems = 100;
     public float currentProblems = 0;
     public float meterSpeed = 0.5f;
@@ -32,6 +33,8 @@ public class BullshitMeter : MonoBehaviour
 
     void Update()
     {
+        taskCountText.text = "Things to fix: " +
+        (npcManager.activeTasks + activeProblems.Count);
         float target = 0;
         target += npcManager.activeTasks * 25;
         foreach (ParanormalProblem problem in activeProblems)
