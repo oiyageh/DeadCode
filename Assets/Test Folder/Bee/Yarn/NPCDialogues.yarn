@@ -24,8 +24,8 @@ Tom: Best behavior. Seriously.
     -> Loud and clear.
     -> I get it.
 Tom: See you tomorrow.
-
-<<deactivate_npc NPCManager>>
+<<walk_away NPCManager>>
+//<<deactivate_npc NPCManager>>
 
 ===
 title: Penny_1
@@ -317,6 +317,7 @@ Rosaline: I'll kick them out.
 You: It's nothing. I'm fine.
 Rosaline: You're pale.
 Rosaline: Break room. Go.
+<<take_break NPCManager>>
 <<completed_task NPCManager>>
 ===
 title: Buyer

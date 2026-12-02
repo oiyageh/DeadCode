@@ -32,6 +32,14 @@ public class NPCManager : MonoBehaviour
         currentNPC.SetActive(false);
     }
 
+    //finds the npcs destination and sends them toward it
+    [YarnCommand("walk_away")]
+    public void WalkAway()
+    {
+        currentNPC.GetComponent<NPCMovement>
+        ().StartWalking();
+    }
+
     //for when rosaline gets back from her breal
     [YarnCommand("rosaline_complete")]
     public void RosalineReturnCompleted()
@@ -54,6 +62,12 @@ public void StageUp()
         Debug.Log("Penny will want something in a few seconds.");
         //number of seconds will eventually change.....
     }
+}
+
+[YarnCommand ("take_break")]
+public void Break()
+{
+    ShowTask("Take a break.");
 }
 
 void DelayStage()
