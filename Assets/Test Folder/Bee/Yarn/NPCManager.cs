@@ -1,15 +1,19 @@
+
 using UnityEngine;
 using Yarn.Unity;
 using TMPro;
 
 public class NPCManager : MonoBehaviour
 {
+    //npcs
     public GameObject currentNPC;
     public Interactable Penny;
     public GameObject penny;
     public Interactable Rosaline;
     public Interactable Alcoholic;
     public Interactable Russell;
+    public Interactable Faceless;
+    public Interactable Buyer;
     public int activeTasks = 0;
     public bool pennyComplete = false;
 
@@ -35,58 +39,80 @@ public class NPCManager : MonoBehaviour
         ShowTask("Go make up with Penny.");
     }
 
-    [YarnCommand("penny_stage")]
-    public void StageUp()
+[YarnCommand("penny_stage")]
+public void StageUp()
+{
+    if (Penny.pennyStage == 3)
     {
-        if (Penny.pennyStage < 4)
-        {
         Penny.pennyStage++;
         Penny.gameObject.SetActive(true);
-        }
+        ShowTask("Go make up with Penny.");
     }
+    else
+    {
+        Invoke("DelayStage", 5f);
+        Debug.Log("Penny will want something in a few seconds.");
+        //number of seconds will eventually change.....
+    }
+}
+
+void DelayStage()
+{
+    if (Penny.pennyStage < 4)
+    {
+        Penny.pennyStage++;
+        Penny.gameObject.SetActive(true);
+        ShowTask("Penny wants something.");
+    }
+}
 
     [YarnCommand("penny_2_complete")]
-    public void InvokeDrunk()
+    public void InvokeFaceless()
+    {
+        Invoke("FacelessTask", 10f);
+        Debug.Log("the faceless ghost will appear soon");
+    }
+
+    [YarnCommand("penny_3_complete")]
+    public void InvokeAlcoholic()
     {
         Invoke("AlcoholicTask", 10f);
         Debug.Log("someone will visit the bar soon");
-    }
-
-       [YarnCommand("penny_3_complete")]
-    public void InvokeRussell()
-    {
-        Invoke("RussellTask", 10f);
-        Debug.Log("russell's task will start soon");
     }
 
 
     [YarnCommand("completed_task")]
     public void CompleteTask()
     {
-    currentNPC.GetComponent<Interactable>().TaskComplete = true;
-    currentNPC.GetComponent<Interactable>().ActiveTask = false;
-    activeTasks--;
+        currentNPC.GetComponent<Interactable>().TaskComplete = true;
+        currentNPC.GetComponent<Interactable>().ActiveTask = false;
+        activeTasks--;
 
-   // if (currentNPC == Rosaline.gameObject)
-   // {
- //       Invoke("AlcoholicTask", 10f);
-     //   Debug.Log("someone will visit the bar soon");
-//
- //   }
-  //  else if (currentNPC == Alcoholic.gameObject)
- //   {
-      //  Invoke("RussellTask", 10f);
-  //      Debug.Log("russell's task will start soon");
-    //    }
+        if (currentNPC == Faceless.gameObject)
+        {
+            StageUp();
+        }
 
-     if (currentNPC == Russell.gameObject)
-    {
-        Invoke("RosalineReturn", 10f);
-        Debug.Log("rosaline will be back soon");
+        if (currentNPC == Alcoholic.gameObject)
+        {
+            Invoke("RussellTask", 10f);
+            Debug.Log("russell's task will start soon");
+        }
 
-    }
+        if (currentNPC == Russell.gameObject)
+        {
+            Invoke("RosalineReturn", 10f);
+            Debug.Log("rosaline will be back soon");
 
-     Debug.Log("task complete");
+        }
+
+        if (currentNPC == Buyer.gameObject)
+        {
+            Invoke("RosalineConcern", 10f);
+            Debug.Log("rosaline will check up soon");
+        }
+
+        Debug.Log("task complete");
 
     }
 
@@ -95,7 +121,7 @@ public class NPCManager : MonoBehaviour
     [YarnCommand("reset_text")]
     public void TextReset()
     {
-    taskNotif.text = "";
+        taskNotif.text = "";
     }
 
     [YarnCommand("penny_complete")]
@@ -103,18 +129,16 @@ public class NPCManager : MonoBehaviour
     {
         pennyComplete = true;
         Debug.Log("penny has been spoken to");
-    {
         Invoke("RosalineTask", 10f);
     }
+
+    void ShowTask(string message)
+    {
+        taskNotif.text = message;
     }
 
-void ShowTask(string message)
-{
-    taskNotif.text = message;
-}
-
     void Start()
-    {   
+    {
         dialogueRunner = FindFirstObjectByType<DialogueRunner>();
 
         Penny.ActiveTask = true;
@@ -122,62 +146,120 @@ void ShowTask(string message)
     }
 
 
-   void RosalineTask()
-{
-    if (dialogueRunner.IsDialogueRunning)
+    void RosalineTask()
     {
-        Invoke("RosalineTask", 1f);
+        if (dialogueRunner.IsDialogueRunning)
+        {
+            Invoke("RosalineTask", 1f);
+        }
+        else
+        {
+            Rosaline.ActiveTask = true;
+            activeTasks++;
+            ShowTask("It seems like Rosaline wants something.");
+        }
     }
-    else
+
+    void AlcoholicTask()
     {
-        Rosaline.ActiveTask = true;
-        activeTasks++;
-        ShowTask("It seems like Rosaline wants something.");
+        if (dialogueRunner.IsDialogueRunning)
+        {
+            Invoke("AlcoholicTask", 1f);
+        }
+        else
+        {
+            Alcoholic.gameObject.SetActive(true);
+            Alcoholic.ActiveTask = true;
+            activeTasks++;
+            ShowTask("Something is happening at the bar.");
+        }
+    }
+
+    void RussellTask()
+    {
+        if (dialogueRunner.IsDialogueRunning)
+        {
+            Invoke("RussellTask", 1f);
+        }
+        else
+        {
+            Russell.gameObject.SetActive(true);
+            Russell.ActiveTask = true;
+            activeTasks++;
+            ShowTask("Someone is at the bar.");
+        }
+    }
+
+    [YarnCommand("faceless_task")]
+    public void EnterFaceless()
+    {
+        Invoke("FacelessTask", 5f);
+        Debug.Log("the faceless ghost will appear soon");
+    }
+
+    void FacelessTask()
+    {
+        if (dialogueRunner.IsDialogueRunning)
+        {
+            Invoke("FacelessTask", 1f);
+        }
+        else
+        {
+            Faceless.gameObject.SetActive(true);
+            Faceless.ActiveTask = true;
+            activeTasks++;
+        }
+    }
+
+    [YarnCommand("buyer_task")]
+    public void EnterBuyer()
+    {
+        Invoke("BuyerTask", 5f);
+    }
+
+    void BuyerTask()
+    {
+        if (dialogueRunner.IsDialogueRunning)
+        {
+            Invoke("BuyerTask", 1f);
+        }
+        else
+        {
+            Buyer.gameObject.SetActive(true);
+            Buyer.ActiveTask = true;
+            activeTasks++;
+            ShowTask("Somebody's at the door.");
+        }
+    }
+
+    void RosalineReturn()
+    {
+        if (dialogueRunner.IsDialogueRunning)
+        {
+            Invoke("RosalineReturn", 1f);
+        }
+        else
+        {
+            Rosaline.gameObject.SetActive(true);
+            Rosaline.TaskComplete = false;
+            Rosaline.ReturnDialogueActive = true;
+            ShowTask("Rosaline is back from her break.");
+        }
+    }
+
+    void RosalineConcern()
+    {
+        if (dialogueRunner.IsDialogueRunning)
+        {
+            Invoke("RosalineConcern", 1f);
+        }
+        else
+        {
+            Rosaline.ActiveTask = true;
+            Rosaline.rosalineConcerned = true;
+            activeTasks++;
+            ShowTask("Rosaline has something to say to you.");
+        }
     }
 }
 
-void AlcoholicTask()
-{
-    if (dialogueRunner.IsDialogueRunning)
-    {
-        Invoke("AlcoholicTask", 1f);
-    }
-    else
-    {
-        Alcoholic.gameObject.SetActive(true);
-        Alcoholic.ActiveTask = true;
-        activeTasks++;
-        ShowTask("Something is happening at the bar.");
-    }
-}
-
-void RussellTask()
-{
-    if (dialogueRunner.IsDialogueRunning)
-    {
-        Invoke("RussellTask", 1f);
-    }
-    else
-    {
-        Russell.gameObject.SetActive(true);
-        Russell.ActiveTask = true;
-        activeTasks++;
-        ShowTask("Someone is at the bar.");
-    }
-}
-
-void RosalineReturn()
-{
-    if (dialogueRunner.IsDialogueRunning)
-    {
-        Invoke("RosalineReturn", 1f);
-    }
-    else
-    {
-        Rosaline.gameObject.SetActive(true);
-        Rosaline.TaskComplete = false;
-        Rosaline.ReturnDialogueActive = true;
-        ShowTask("Rosaline is back from her break.");
-    }
-}
-}

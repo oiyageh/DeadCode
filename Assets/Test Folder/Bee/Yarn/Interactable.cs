@@ -8,6 +8,7 @@ public class Interactable : MonoBehaviour
     public string taskNode;
     public string completedNode;
     public string returnNode;
+    public string concernedNode;
 
     //array of penny's many dialogues
     public string[] pennyNodes = { "Penny_1", "Penny_2", "Penny_3", "Penny_Game" };
@@ -15,6 +16,9 @@ public class Interactable : MonoBehaviour
 
     //for now, this is just for rosaline's dialogue after she completes her break
     public bool ReturnDialogueActive = false;
+
+    //for rosaline's final dialogue
+    public bool rosalineConcerned = false;
 
     //this keeps track of the NPC's tasks
     public bool ActiveTask = false;
@@ -37,7 +41,7 @@ public class Interactable : MonoBehaviour
             npcManager.SetNPC(gameObject);
 
             //prevents dialogue from playing for no reason
-            if (idlePlayed && !ActiveTask && !TaskComplete && !ReturnDialogueActive && gameObject != npcManager.penny)
+            if (idlePlayed && !ActiveTask && !TaskComplete && !ReturnDialogueActive && !rosalineConcerned && gameObject != npcManager.penny)
                 return;
 
             string node = idleNode;
@@ -52,6 +56,11 @@ public class Interactable : MonoBehaviour
                 ReturnDialogueActive = false;
                 TaskComplete = false;
                 idlePlayed = true;
+            }
+            else if (rosalineConcerned)
+            {
+                node = concernedNode;
+                rosalineConcerned = false;
             }
             else if (ActiveTask)
             {

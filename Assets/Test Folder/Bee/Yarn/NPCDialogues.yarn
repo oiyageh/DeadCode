@@ -57,6 +57,8 @@ Penny: Well, thanks anyway!
 ===
 title: Penny_2
 ---
+<<reset_text NPCManager>>
+
 Penny: Hey! Can I get a prize?
 You: Already? Don't you want to... um, save up more tickets?
 Penny: No, no! What if someone takes the prize I want before I can get it?
@@ -78,6 +80,8 @@ You: Okay.
 ===
 title: Penny_3
 ---
+<<reset_text NPCManager>>
+
 Penny: Casey, Casey!
 Penny: Do you wanna play this game with me?
 You: I'm really busy, Penny.
@@ -126,6 +130,8 @@ Penny: Haha! It's okay. I won't tell.
 You: I really am sorry, Penny.
 Penny: You already said that. 
 You: Yeah, and I'll never feel better about it.
+unfinished dialogue
+<<buyer_task NPCManager>>
 <<deactivate_npc NPCManager>>
 
 
@@ -192,6 +198,7 @@ Rosaline: Thanks, kid. Be right back.
 ===
 title: Rosaline_Return
 ---
+<<reset_text NPCManager>>
 Rosaline: Sorry, I took longer than I thought I would.
 Rosaline: A lady asked me for a smoke.
 Rosaline: I swear I recognized her from somewhere. 
@@ -302,6 +309,7 @@ Russell: See you around, Casey.
 ===
 title: Rosaline_Concern
 ---
+<<reset_text NPCManager>>
 Rosaline: Casey, hey.
 Rosaline: You look terrible.
 Rosaline: Did someone say something to you?
@@ -309,13 +317,19 @@ Rosaline: I'll kick them out.
 You: It's nothing. I'm fine.
 Rosaline: You're pale.
 Rosaline: Break room. Go.
+<<completed_task NPCManager>>
 ===
 title: Buyer
 ---
-
+<<reset_text NPCManager>>
+hi i'm the buyer and this is my hypothetical dialogue
+bye bozo
+<<deactivate_npc NPCManager>>
+<<completed_task NPCManager>>
 ===
-title: Faceless_Ghost
+title: Faceless
 ---
+<<reset_text NPCManager>>
 (You move to repair the machine like you've been doing all night.)
 ****: 
 You: (They have no head. I don't even want to imagine what could've happened to them.)
@@ -346,6 +360,8 @@ You: I'd love to keep you company, but I can't.
 (But if you had to guess, you'd say they seem a bit happier.)
 ****: Thank you.
 ****: Had fun.
+<<deactivate_npc NPCManager>>
+<<completed_task NPCManager>>
 (They disappear before you can try to ask for their name again.)
 (Who was that? Surely you couldn't have been friends.)
 (It's not like you were ever very popular.)
@@ -369,7 +385,6 @@ You: (She's so drunk, maybe I can get away with lying to her.)
 Oh, damn. I'm really that drunk?
 ...Okay. I'll go.
 But I'll be back. 
-<<penny_stage NPCManager>>
 <<completed_task NPCManager>>
 <<deactivate_npc NPCManager>>
 ===
