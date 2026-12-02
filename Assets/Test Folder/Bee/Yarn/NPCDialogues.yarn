@@ -1,49 +1,4 @@
 ﻿
-title: Rosaline_Idle
----
-Rosaline: Hey, Casey.
-Rosaline: Tom leave already?
-You: Yeah. 
-Rosaline: We better stay busy. 
-You: Are you okay by yourself here?
-Rosaline: I'm fine. I'll let you know if I need anything.
-===
-title: Rosaline_Task
----
-<<reset_text NPCManager>>
-Rosaline: Hey.
-Rosaline: You doing okay by yourself out there?
-You: I mean...
-    -> Same as always.
-    -> That girl...
-        Rosaline: What, Penny? Giving you a hard time?
-        Rosaline: You gotta cut her some slack.
-        Rosaline: You were just as wide-eyed when you were a kid. 
-        Rosaline: But I get it. You're bothered.
-Rosaline: Sounds tough. Want a drink?
-    -> On the clock?
-    -> You know I'm not old enough.
-Rosaline: Like that's ever stopped anyone.
-Rosaline: I'm just kidding. Tom would have our heads.
-Rosaline: And then we really wouldn't be able to sell alcohol anymore.
-...
-Rosaline: Well, hey, it's slowed down.
-Rosaline: Wanna do me a favor?
-    -> Of course.
-    -> I don't have a choice, do I?
-Rosaline: That's the spirit. 
-Rosaline: I wanna smoke. Mind watching the bar for a few?
-    -> Alright.
-    -> I don't know how to make drinks.
-       Rosaline: We all start somewhere.
-       Rosaline: Anyways, it's not so tough.
-       Rosaline: The ingredients for each drink are listed on the menu, so...
-       Rosaline: If anyone orders anything, just look at that.
-Rosaline: Thanks, kid. Be right back.
-<<penny_stage NPCManager>>
-<<completed_task NPCManager>>
-<<deactivate_npc NPCManager>>
-===
 title: Tom
 ---
 Tom: Alright, Casey. I'm finished up here for today.
@@ -55,9 +10,14 @@ Tom: We can't afford their minimum. Even if we could, where the hell are we supp
       Tom: It's damn near the only reason people still show up here. 
     -> Yeah...
 Tom: I've tried looking for other suppliers, but...
+Tom: No one wants a thing to do with this town anymore.
+Tom: It's funny. It used to be hard to get the tourists to leave.
+Tom: Of course they go and ditch us when things get hard.
+Tom: Can't blame them, huh? There's nothing worth seeing here anymore.
 Tom: Oh, whatever. Watch the floor, kid. 
 Tom: A customer needs something, you give it to 'em. Can't lose any more business.
 Tom: Keep an eye out for anything weird. You know, the usual. Lights flickering, machines jamming... I'm getting real tired of it.
+You: (It's not just faulty equipment...)
 Tom: If you see anything, fix it quickly. 
 Tom: Rosaline will lock up after you go.
 Tom: Best behavior. Seriously.
@@ -68,112 +28,6 @@ Tom: See you tomorrow.
 <<deactivate_npc NPCManager>>
 
 ===
-title: Buyer
----
-
-===
-title: Russell
----
-<<reset_text NPCManager>>
-
-You: Sorry, I hope I didn't keep you waiting.
-Russell: Not at all.
-Russell: Well, I've actually been waiting for a few minutes, but it seemed like you were...
-Russell: Um, busy, over here.
-You: (Oh. He totally thinks I was talking to myself...)
-Russell: Rosaline not here today?
--> She'll be right back.
--> She's smoking.
-You: I'm, uh... filling in, in the meantime.
-You: Should only be a few minutes.
-Russell: Casey, right?
-Russell: I'm Russell. I don't think we've ever been introduced.
-Russell: I'll bet you know my daughter, though. She's always running around here.
-You: Penny...
-Russell: Bingo.
-Russell: So, Casey, are you even old enough to serve drinks?
-You: Sure. Unless you're a cop.
-Russell: Ha, no chance.
-Russell: I'll go easy on you, then.
-Russell: I'll have a vodka soda.
-(here lies a drink mixing game)
-You: Here you go. I did my best.
-Russell: Hard to mess it up.
-Russell: Thanks. 
-You: For as much as Penny's in here, I don't think I've seen you around.
-Russell: You would've if you were at the bar more often.
-Russell: I hope Penny isn't giving you much trouble.
--> Not at all.
-    Russell: Haha. You don't have to lie about it.
--> A little...
-Russell: She's just a bit lonely.
-Russell: Feels bad, you know? That I can't give her the attention she needs.
-Russell: These past few years have been tough.
-Russell: Ah, I'm sure you get it. We're all struggling. 
-Russell: We all lost something. Or someone. Right?
-Russell: My wife was the more attentive one, you know? More cut out to be a parent than I am.
-Russell: It's been hard to find work. With most places still being closed down and all.
-Russell: Work that pays the bills, anyways...
-Russell: Rosaline's nice enough to slip us some food to take home.
-Russell: I'm talking too much about myself.
-Russell: You seem to have enough on your plate. Rosaline says you might not be able to sell drinks anymore.
-You: Yeah. I guess we're the only business for miles ordering alcohol.
-You: Since the real bar was never rebuilt.
-You: Our supplier says they're losing money by delivering out here.
-You: They want us to make bigger orders or they're gonna stop delivering to us. But we can't afford that.
-You: We're all a little stressed. People really only come here to drink.
-You: Tom is trying to work something out right now, but... he didn't seem optimistic.
-Russell: I'm sorry to hear about that. 
-Russell: I hope it all works out.
-You: Me too.
-Russell: Well, what I meant to tell you--
-Russell: Thanks for being patient with my kid, Casey.
-You: (I haven't been patient at all. I feel terrible.)
-You: Yeah, um... you're welcome.
-You: I'm sorry about your wife. 
-Russell: I appreciate that.
-Russell: I won't keep you from your work any longer. Thanks for the drink.
-Russell: Here's a tip.
-(Russell hands you a few dollars and some change.)
-(You consider handing it back to him, and then--)
-Ring!
-Russell: Ah, that's my phone. I better take it.
-Russell: See you around, Casey.
-<<deactivate_npc NPCManager>>
-<<completed_task NPCManager>>
-
-
-
-
-===
-title: Faceless_Ghost
----
-===
-title: June
----
-//wip
-===
-title: Alcoholic
----
-<<reset_text NPCManager>>
-Hey, you! Bartender!
-Get me another drink, would you?
-I've been standing here forever!
-You: I... um...
-Why are you just staring at me?
-You: (She must've died wasted. Does she even know she's dead?)
-You: (...I don't want to think about that.)
-You: (Even if I make her a drink, she wouldn't be able to drink it.)
-You: (I have to find another way to get her to leave.)
-You: (She's so drunk, maybe I can get away with lying to her.)
-[dialogue minigame]
-Oh, damn. I'm really that drunk?
-...Okay. I'll go.
-But I'll be back. 
-<<penny_stage NPCManager>>
-<<completed_task NPCManager>>
-<<deactivate_npc NPCManager>>
-===
 title: Penny_1
 ---
 Penny: Hi, Casey!
@@ -183,6 +37,7 @@ You: Back so soon...?
 Penny: Yep! My dad says I don't have any chores at home, so I can stay as long as I want.
 You: That's... great.
 You: (She's always here. I really hope she doesn't bother me too much today.)
+You: (I have enough to worry about without a kid following me around.)
 You: Do you need something...?
 Penny: This game won't turn on! Again! Why does this always happen?
 Penny: Can you fix it?
@@ -261,20 +116,86 @@ You: Actually, when I was your age, I was always in here.
 You: They practically had to kick me out at the end of the day.
 Penny: You always look pretty happy to leave, now...
 You: You'll be happy to leave anywhere that makes you clean toilets.
+You: Hopefully, you'll get a better job than me when you grow up.
 (Penny laughs. You slide a quarter into the machine.)
 (game here)
 You: You were kicking my ass.
 Penny: Bad word.
 You: From me? Never!
 Penny: Haha! It's okay. I won't tell. 
-(dialogue incomplete)
+You: I really am sorry, Penny.
+Penny: You already said that. 
+You: Yeah, and I'll never feel better about it.
 <<deactivate_npc NPCManager>>
 
 
 ===
+title: Rosaline_Idle
+---
+Rosaline: Hey, Casey.
+Rosaline: Tom leave already?
+You: Yeah. 
+Rosaline: We better stay busy. 
+You: Are you okay by yourself here?
+Rosaline: I'm fine. I'll let you know if I need anything.
+===
+title: Rosaline_Task
+---
+<<reset_text NPCManager>>
+Rosaline: Hey.
+Rosaline: You doing okay by yourself out there?
+You: I mean...
+    -> That girl's back...
+        Rosaline: What, Penny? Giving you a hard time?
+        Rosaline: You gotta cut her some slack.
+        Rosaline: Seems like she looks up to you.
+        You: She shouldn't.
+        Rosaline: Too bad. 
+        Rosaline: And, from what I hear, you were just as hard to shake from this place when you were her age.
+        You: Did Cam tell you that?
+        Rosaline: Who else?
+        Rosaline: I miss the guy. 
+        Rosaline: I don't think Tom deserved his job, but you didn't hear me say that. 
+        -> He's fighting for us right now.
+            Rosaline: I guess we have to give him that.
+            Rosaline: Well, I'd argue that he's fighting for a place to work.
+            Rosaline: But that benefits the lot of us.
+        -> He's not cut out for it.
+            Rosaline: None of us would've been.
+            Rosaline: Tom would suck at my job, though.
+            Rosaline: He's terrible with people.
+            Rosaline: And he happily accepts less pay than anyone actually qualified to manage.
+        Rosaline: But I get it. You're bothered.
+Rosaline: Sounds tough. Want a drink?
+    -> On the clock?
+    -> You know I'm not old enough.
+Rosaline: Like that's ever stopped anyone.
+Rosaline: I'm just kidding. Tom would have our heads.
+Rosaline: And then we really wouldn't be able to sell alcohol anymore.
+...
+Rosaline: Well, hey, it's slowed down.
+Rosaline: Wanna do me a favor?
+    -> Of course.
+    -> I don't have a choice, do I?
+Rosaline: That's the spirit. 
+Rosaline: I wanna smoke. Mind watching the bar for a few?
+    -> Alright.
+    -> I don't know how to make drinks.
+       Rosaline: We all start somewhere.
+       Rosaline: Anyways, it's not so tough.
+       Rosaline: The ingredients for each drink are listed on the menu, so...
+       Rosaline: If anyone orders anything, just look at that.
+Rosaline: Thanks, kid. Be right back.
+<<penny_stage NPCManager>>
+<<completed_task NPCManager>>
+<<deactivate_npc NPCManager>>
+===
 title: Rosaline_Return
 ---
 Rosaline: Sorry, I took longer than I thought I would.
+Rosaline: A lady asked me for a smoke.
+Rosaline: I swear I recognized her from somewhere. 
+Rosaline: She seemed down, though, so I didn't ask.
 Rosaline: Nothing crazy happened while I was away, right?
 You: Russell came by. 
 Rosaline: I missed him?
@@ -283,6 +204,11 @@ You: I feel bad about the way I treated Penny.
 Rosaline: Yeah, you're mean.
 You: Not funny. I really do feel bad.
 You: I was just so stressed about staying on top of things around here.
+You: I mean, what do I have to stress over?
+You: There's hardly anyone in here. Ever.
+You: Except...
+You: I don't know. I get the feeling that Tom will find any reason to fire me.
+You: I know the budget is tight. 
 Rosaline: Don't feel bad about trying to keep your job.
 Rosaline: But if I'm being honest with you, I don't think it's worth breaking your back for this place.
 Rosaline: If we can't fix this alcohol issue, we're really going to go out of business.
@@ -302,4 +228,152 @@ You: Thanks, Rosaline.
 <<penny_stage NPCManager>>
 <<rosaline_complete NPCManager>>
 
+===
+title: Russell
+---
+<<reset_text NPCManager>>
+
+You: Sorry, I hope I didn't keep you waiting.
+Russell: Not at all.
+Russell: Well, I've actually been waiting for a few minutes, but it seemed like you were...
+Russell: Um, busy, over here.
+You: (Oh. He totally thinks I was talking to myself...)
+Russell: Rosaline not here today?
+-> She'll be right back.
+-> She's smoking.
+You: I'm, uh... filling in, in the meantime.
+You: Should only be a few minutes.
+Russell: Casey, right?
+Russell: I'm Russell. I don't think we've ever been introduced.
+Russell: I'll bet you know my daughter, though. She's always running around here.
+You: Penny...
+Russell: Bingo.
+Russell: So, Casey, are you even old enough to serve drinks?
+You: Sure. Unless you're a cop.
+Russell: Ha, no chance.
+Russell: I'll go easy on you, then.
+Russell: I'll have a vodka soda.
+(here lies a drink mixing game)
+You: Here you go. I did my best.
+Russell: Hard to mess it up.
+Russell: Thanks. 
+You: For as much as Penny's in here, I don't think I've seen you around.
+Russell: You would've if you were at the bar more often.
+Russell: I hope Penny isn't giving you much trouble.
+-> Not at all.
+    Russell: Haha. You don't have to lie about it.
+-> A little...
+Russell: She's just a bit lonely.
+Russell: Feels bad, you know? That I can't give her the attention she needs.
+Russell: These past few years have been tough.
+Russell: Ah, I'm sure you get it. We're all struggling. 
+Russell: We all lost something. Or someone. Right?
+Russell: My wife was the more attentive one, you know? More cut out to be a parent than I am.
+Russell: It's been hard to find work. With most places still being closed down and all.
+Russell: Work that pays the bills, anyways...
+Russell: Rosaline's nice enough to slip us some food to take home.
+Russell: I'm talking too much about myself.
+Russell: You seem to have enough on your plate. Rosaline says you might not be able to sell drinks anymore.
+You: Yeah. I guess we're the only business for miles ordering alcohol.
+You: Since the real bar was never rebuilt.
+You: Our supplier says they're losing money by delivering out here.
+You: They want us to make bigger orders or they're gonna stop delivering to us. But we can't afford that.
+You: We're all a little stressed. People really only come here to drink.
+You: Tom is trying to work something out right now, but... he didn't seem optimistic.
+Russell: I'm sorry to hear about that. 
+Russell: I hope it all works out.
+You: Me too.
+Russell: Well, what I meant to tell you--
+Russell: Thanks for being patient with my kid, Casey.
+You: (I haven't been patient at all. I feel terrible.)
+You: Yeah, um... you're welcome.
+You: I'm sorry about your wife. 
+Russell: I appreciate that.
+Russell: I won't keep you from your work any longer. Thanks for the drink.
+Russell: Here's a tip.
+(Russell hands you a few dollars and some change.)
+(You consider handing it back to him, and then--)
+Ring!
+Russell: Ah, that's my phone. I better take it.
+Russell: See you around, Casey.
+<<deactivate_npc NPCManager>>
+<<completed_task NPCManager>>
+
+===
+title: Rosaline_Concern
+---
+Rosaline: Casey, hey.
+Rosaline: You look terrible.
+Rosaline: Did someone say something to you?
+Rosaline: I'll kick them out. 
+You: It's nothing. I'm fine.
+Rosaline: You're pale.
+Rosaline: Break room. Go.
+===
+title: Buyer
+---
+
+===
+title: Faceless_Ghost
+---
+(You move to repair the machine like you've been doing all night.)
+****: 
+You: (They have no head. I don't even want to imagine what could've happened to them.)
+You: (...It doesn't matter. I need to get them off of this machine...)
+You: Hey, can you--
+****: Casey.
+You: ...
+You: Do I... Did I know you?
+You: What's your name?
+****: Don't know, don't know.
+(You pretend like this isn't making you nauseous.)
+You: You really want to mess with this machine, huh?
+****: Play it?
+You: You want me to play this with you?
+(You dig around in your pockets.)
+(You find your keys, some old receipts...)
+(And a quarter. Just one. One should be enough.)
+(You hold it up.)
+You: ...Okay. If you promise to stop messing around.
+You: I'd love to keep you company, but I can't.
+****: Promise.
+(The ghost holds out their pinky. You pretend to lock yours with theirs,)
+(and insert the quarter into the machine.)
+(The gesture makes you realize they can't touch the controls.)
+(You'll have to play for them, too.)
+(pong goes here)
+(There's no expression for you to read.)
+(But if you had to guess, you'd say they seem a bit happier.)
+****: Thank you.
+****: Had fun.
+(They disappear before you can try to ask for their name again.)
+(Who was that? Surely you couldn't have been friends.)
+(It's not like you were ever very popular.)
+(You doubt you'll ever find out.)
+===
+title: Alcoholic
+---
+<<reset_text NPCManager>>
+Hey, you! Bartender!
+Get me another drink, would you?
+I've been standing here forever!
+You: I... um...
+Why are you just staring at me?
+You: (It's like I can smell the alcohol coming off of her, somehow.)
+You: (She must've died wasted. Does she even know she's dead?)
+You: (...I don't want to think about that.)
+You: (Even if I make her a drink, she wouldn't be able to drink it.)
+You: (I have to find another way to get her to leave.)
+You: (She's so drunk, maybe I can get away with lying to her.)
+[dialogue minigame]
+Oh, damn. I'm really that drunk?
+...Okay. I'll go.
+But I'll be back. 
+<<penny_stage NPCManager>>
+<<completed_task NPCManager>>
+<<deactivate_npc NPCManager>>
+===
+title: June
+---
+//wip
 ===
