@@ -12,7 +12,7 @@ public class PlayerMovement : MonoBehaviour
     public float gravity = -9f;
 
     public Transform cameraPivot;
-    public float mouseSensitivity = 100;
+    public float mouseSensitivity = 50f;
     public float lookLimit = 85f;
 
     private CharacterController controller;
@@ -48,8 +48,8 @@ public class PlayerMovement : MonoBehaviour
 
         // Set up sensitivity slider
         sensitivitySlider.minValue = 10f;
-        sensitivitySlider.maxValue = 300f;
-        sensitivitySlider.value = mouseSensitivity;
+        sensitivitySlider.maxValue = 100f;
+        sensitivitySlider.value = 50f;
 
         sensitivitySlider.onValueChanged.AddListener(ChangeSensitivity);
 
@@ -81,8 +81,8 @@ public class PlayerMovement : MonoBehaviour
             return;
 
         // Mouse controls where player is lookjing
-        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
-        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
+        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
+        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
 
         transform.Rotate(Vector3.up * mouseX);
 
