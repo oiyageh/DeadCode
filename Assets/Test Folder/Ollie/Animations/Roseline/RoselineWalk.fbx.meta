@@ -1,9 +1,14 @@
 fileFormatVersion: 2
-guid: 472aee8c3ee648447910c2ae045357d0
+guid: 2e31b018d181a11469ffe483593b993b
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: RoselineTextures
+    second: {fileID: 2800000, guid: 05286622e20f2c745927606c7798328d, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
