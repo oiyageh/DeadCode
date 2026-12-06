@@ -1,14 +1,16 @@
 using System.Collections.Generic;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using Yarn.Unity;
-using static PrizeMiniGame;
 
 public class PrizeMiniGameNew : MonoBehaviour
 {
     [SerializeField] private List<Prize> PrizeList;
 
     public Prize requestedPrize;
+
+    public TextMeshProUGUI text;
 
     private bool miniGameStarted = false;
     private bool playerEnded = false;
@@ -18,8 +20,8 @@ public class PrizeMiniGameNew : MonoBehaviour
         return PrizeList[Random.Range(0, PrizeList.Count)];
     }
 
-    [ContextMenu("TestStartPrizeGame")]
-    [YarnCommand("TestStartPrizeGame")]
+    //yarn command
+    [YarnCommand("StartPrizeGame")]
     public void StartGame()
     {
         if (miniGameStarted)
@@ -30,14 +32,10 @@ public class PrizeMiniGameNew : MonoBehaviour
         miniGameStarted = true;
         Debug.Log("Minigame stated");
         requestedPrize = GetRandomPrize();
+        text.text = requestedPrize.ToString();
         Debug.Log("Requested Prize: " +  requestedPrize);
     }
-
-    //temporary; for playtesting purposes.
-    void Start()
-    {
-        StartGame();
-    }
+    //end of yarn command
 
     void Update()
     {
@@ -47,6 +45,7 @@ public class PrizeMiniGameNew : MonoBehaviour
             {
                 Debug.Log("Game won!");
                 playerEnded = true;
+                miniGameStarted = false;
             }
         }
     }

@@ -22,23 +22,17 @@ public class WIreManager : MonoBehaviour
 
     public UnityEvent OnGameWin;
     private LineRenderer currentLine;
-    [ContextMenu("Start Minigame")]
+
+    //yarn command
     [YarnCommand("StartWireGame")]
-    //Call this to start the minigame!
     public void StartMinigame()
     {
         lastButtonIndex = -1;
         buttonsClickable = true;
         InitializeButtons();
     }
+    //end of yarn command
 
-    //temp; for playtesting purposes only.
-    void Start()
-    {
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-        StartMinigame();
-    }
     private void InitializeButtons()
     {
         List<Transform> tempWires = new List<Transform>();

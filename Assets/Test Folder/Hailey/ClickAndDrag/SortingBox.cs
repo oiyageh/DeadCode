@@ -27,7 +27,6 @@ public class SortingBox : MonoBehaviour, IDropHandler
     [Tooltip("How many objects need to be captured in this box for it to be considered full.")]
     public int totalToCapture = 1;
 
-
     public void OnDrop(PointerEventData eventData)
     {
         Debug.Log(eventData.pointerDrag);

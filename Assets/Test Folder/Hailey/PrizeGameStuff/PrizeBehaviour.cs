@@ -16,7 +16,7 @@ public class PrizeBehaviour : MonoBehaviour, IPointerClickHandler
     }
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (prize = gameController.requestedPrize)
+        if (prize == gameController.requestedPrize)
         {
             Debug.Log("Requested prize has been selected.");
             correctClicked = true;
