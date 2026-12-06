@@ -71,9 +71,11 @@ public class HauntedProblem : MonoBehaviour
     private float rotationProgress;
     private float previousMouseX;
 
-    [Header("Old Bulb Animation")]
-    public Animator oldBulbAnimator;
-    public string oldBulbAnimationName = "OldBulbRotate";
+    [Header("Old Bulb Sprite Animation")]
+    public Image oldBulbImage;
+    public Sprite[] bulbRotationFrames;
+
+    private float bulbAnimationProgress = 0f;
 
     private enum RepairStep
     {
@@ -129,7 +131,20 @@ public class HauntedProblem : MonoBehaviour
             arcadeRepairPanel.SetActive(false);
 
         if (oldBulb != null)
+        {
             oldBulbStartRotation = oldBulb.localRotation;
+
+            // Automatically find the Image component
+            if (oldBulbImage == null)
+                oldBulbImage = oldBulb.GetComponent<Image>();
+        }
+
+        if (oldBulbImage != null &&
+            bulbRotationFrames != null &&
+            bulbRotationFrames.Length > 0)
+        {
+            oldBulbImage.sprite = bulbRotationFrames[0];
+        }
 
         if (newBulb != null)
         {
@@ -216,20 +231,25 @@ public class HauntedProblem : MonoBehaviour
     // START HAUNTING
     // =====================================
 
+
     public void StartHaunting()
     {
         if (IsHaunted)
             return;
 
+        // Mark the problem as active FIRST
         IsHaunted = true;
         problemActive = true;
 
+        // Add to the problem meter
         if (BullshitMeter.Instance != null)
             BullshitMeter.Instance.AddProblem(this);
 
+        // Show problem indicator
         if (indicator != null)
             indicator.SetActive(true);
 
+        // Set up the specific problem
         if (problemType == ProblemType.HauntedLight)
         {
             flickerTimer = 0;
@@ -237,14 +257,18 @@ public class HauntedProblem : MonoBehaviour
 
         if (problemType == ProblemType.BrokenArcade)
         {
-            arcadeProgress = 0;
+            ResetArcadeMinigame();
+        }
 
-            if (arcadeRepairSlider != null)
-                arcadeRepairSlider.value = 0;
+        // Register LAST because this can trigger a power outage
+        if (PowerOutageManager.Instance != null)
+        {
+            PowerOutageManager.Instance.RegisterProblem(this);
         }
 
         Debug.Log(gameObject.name + " is being haunted!");
     }
+
 
     // =====================================
     // SOLVE HAUNTING
@@ -252,6 +276,11 @@ public class HauntedProblem : MonoBehaviour
 
     public void SolveHaunting()
     {
+        if (PowerOutageManager.Instance != null)
+        {
+            PowerOutageManager.Instance.RemoveProblem(this);
+        }
+    
         if (!IsHaunted)
             return;
 
@@ -330,6 +359,7 @@ public class HauntedProblem : MonoBehaviour
         // Reset minigame
         currentStep = RepairStep.UnscrewBulb;
         rotationProgress = 0f;
+        bulbAnimationProgress = 0f;
         rotatingBulb = false;
         draggingNewBulb = false;
 
@@ -338,6 +368,14 @@ public class HauntedProblem : MonoBehaviour
         {
             oldBulb.gameObject.SetActive(true);
             oldBulb.localRotation = oldBulbStartRotation;
+        }
+
+        // Reset old bulb sprite to first frame
+        if (oldBulbImage != null &&
+            bulbRotationFrames != null &&
+            bulbRotationFrames.Length > 0)
+        {
+            oldBulbImage.sprite = bulbRotationFrames[0];
         }
 
         // Reset empty socket
@@ -402,8 +440,9 @@ public class HauntedProblem : MonoBehaviour
     }
 
     // =====================================
-    // ROTATE OLD BULB
+    // ROTATE OLD BULB WITH SPRITE FRAMES
     // =====================================
+
 
     void HandleOldBulb()
     {
@@ -414,6 +453,7 @@ public class HauntedProblem : MonoBehaviour
 
         Camera uiCamera = GetUICamera();
 
+        // Check if the player clicks the old bulb
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             if (RectTransformUtility.RectangleContainsScreenPoint(
@@ -421,38 +461,43 @@ public class HauntedProblem : MonoBehaviour
                 mousePosition,
                 uiCamera))
             {
-                rotatingBulb = true;
-                previousMouseX = mousePosition.x;
-            }
-        }
+                // Add rotation progress with each click
+                float rotationAmount = turnsRequired / 10f;
 
-        if (Mouse.current.leftButton.isPressed && rotatingBulb)
-        {
-            float currentMouseX = mousePosition.x;
+                rotationProgress += rotationAmount;
 
-            float mouseDifference = mousePosition.x - previousMouseX;
-            float rotationAmount = mouseDifference * rotationSensitivity;
-
-            oldBulb.Rotate(0f, 0f, -rotationAmount);
-
-            rotationProgress += Mathf.Abs(rotationAmount);
-
-            // Play animation when the old bulb is rotated
-            if (Mathf.Abs(mouseDifference) > 0.1f)
-            {
-                if (oldBulbAnimator != null &&
-                    !oldBulbAnimator.GetCurrentAnimatorStateInfo(0).IsName(oldBulbAnimationName))
+                // Update sprite animation
+                if (oldBulbImage != null &&
+                    bulbRotationFrames != null &&
+                    bulbRotationFrames.Length > 0)
                 {
-                    oldBulbAnimator.Play(oldBulbAnimationName, 0, 0f);
+                    bulbAnimationProgress = Mathf.Clamp01(
+                        rotationProgress / turnsRequired
+                    );
+
+                    int frame = Mathf.FloorToInt(
+                        bulbAnimationProgress *
+                        (bulbRotationFrames.Length - 1)
+                    );
+
+                    frame = Mathf.Clamp(
+                        frame,
+                        0,
+                        bulbRotationFrames.Length - 1
+                    );
+
+                    oldBulbImage.sprite = bulbRotationFrames[frame];
+                }
+
+                // Check if bulb is fully unscrewed
+                if (rotationProgress >= turnsRequired)
+                {
+                    OldBulbRemoved();
                 }
             }
         }
-
-        if (Mouse.current.leftButton.wasReleasedThisFrame)
-        {
-            rotatingBulb = false;
-        }
     }
+
 
     // =====================================
     // REMOVE OLD BULB
@@ -534,6 +579,7 @@ public class HauntedProblem : MonoBehaviour
     // FINISH LIGHT REPAIR
     // =====================================
 
+
     void FinishLightRepair()
     {
         minigameOpen = false;
@@ -542,40 +588,45 @@ public class HauntedProblem : MonoBehaviour
         if (targetLight != null)
             targetLight.enabled = true;
 
-        // Solve the problem
+        // Solve the haunting
         SolveHaunting();
 
-        // Close repair UI
+        // Close the repair panel
         if (lightRepairPanel != null)
             lightRepairPanel.SetActive(false);
 
         // Restore player movement
         if (playerMovement != null)
-        {
             playerMovement.enabled = true;
-            Debug.Log("Player movement restored!");
-        }
 
         // Restore camera movement
         if (cameraLook != null)
-        {
             cameraLook.enabled = true;
-            Debug.Log("Camera movement restored!");
-        }
 
-        // Lock mouse again
+        // Lock cursor back to the game
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
-        Debug.Log("Light successfully repaired!");
+        Debug.Log("Light repaired - player and camera restored!");
     }
+
 
     // =====================================
     // ARCADE REPAIR
     // =====================================
 
+
     void HandleArcadeRepair()
     {
+        if (PowerOutageManager.Instance != null &&
+    PowerOutageManager.Instance.powerOutage)
+        {
+            if (arcadeRepairPanel != null)
+                arcadeRepairPanel.SetActive(false);
+
+            return;
+        }
+
         if (arcadeRepairPanel != null)
             arcadeRepairPanel.SetActive(true);
 
@@ -594,6 +645,22 @@ public class HauntedProblem : MonoBehaviour
         {
             FinishArcadeRepair();
         }
+    }
+
+    void ResetArcadeMinigame()
+    {
+        // Reset progress
+        arcadeProgress = 0f;
+
+        // Reset slider
+        if (arcadeRepairSlider != null)
+            arcadeRepairSlider.value = 0f;
+
+        // Hide arcade panel
+        if (arcadeRepairPanel != null)
+            arcadeRepairPanel.SetActive(false);
+
+        Debug.Log("Arcade minigame reset!");
     }
 
     void FinishArcadeRepair()
@@ -622,8 +689,59 @@ public class HauntedProblem : MonoBehaviour
         {
             playerNearby = false;
 
+            if (problemType == ProblemType.BrokenArcade)
+            {
+                ResetArcadeMinigame();
+            }
+
             if (arcadeRepairPanel != null)
                 arcadeRepairPanel.SetActive(false);
         }
+    }
+
+    public void ResetProblemFromOutage()
+    {
+        // Remove this problem from the meter FIRST
+        if (BullshitMeter.Instance != null)
+        {
+            BullshitMeter.Instance.SolveProblem(this);
+        }
+
+        // Remove it from the power manager
+        if (PowerOutageManager.Instance != null)
+        {
+            PowerOutageManager.Instance.RemoveProblem(this);
+        }
+
+        // Reset problem state
+        problemActive = false;
+        IsHaunted = false;
+
+        // Stop light flickering
+        if (targetLight != null)
+        {
+            targetLight.enabled = false;
+        }
+
+        // Hide indicator
+        if (indicator != null)
+        {
+            indicator.SetActive(false);
+        }
+
+        // Close minigames
+        if (arcadeRepairPanel != null)
+            arcadeRepairPanel.SetActive(false);
+
+        if (lightRepairPanel != null)
+            lightRepairPanel.SetActive(false);
+
+        // Reset arcade progress
+        arcadeProgress = 0f;
+
+        if (arcadeRepairSlider != null)
+            arcadeRepairSlider.value = 0f;
+
+        Debug.Log("Problem reset by power outage!");
     }
 }

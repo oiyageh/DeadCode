@@ -10,6 +10,14 @@ public class GhostAI : MonoBehaviour
     public float hauntDuration = 10f;
     public float wanderRadius = 10f;
 
+    [Header("Obstacle Avoidance")]
+    public float stuckCheckTime = 2f;
+    public float stuckDistance = 0.2f;
+
+  
+    private float stuckTimer;
+    private Vector3 lastPosition;
+
     [Header("Floating Settings")]
     public float floatHeight = 0.5f;
     public float floatSpeed = 2f;
@@ -56,7 +64,7 @@ public class GhostAI : MonoBehaviour
 
     void Start()
     {
-        agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
+        agent = GetComponent<NavMeshAgent>();
 
         if (agent == null)
         {
@@ -65,20 +73,29 @@ public class GhostAI : MonoBehaviour
         }
 
         agent.speed = startingSpeed;
+
+        // Improve obstacle avoidance
+        agent.obstacleAvoidanceType =
+            ObstacleAvoidanceType.HighQualityObstacleAvoidance;
+
+        agent.autoRepath = true;
+
+        agent.isStopped = false;
+
+        lastPosition = transform.position;
     }
 
-   
 
     void Update()
-
     {
         UpdateIntensity();
 
         HandleFloating();
 
-        // Make sure the agent is active and on the NavMesh.
         if (!agent.isActiveAndEnabled || !agent.isOnNavMesh)
             return;
+
+        CheckForObstacles();
 
         switch (currentState)
         {
@@ -98,8 +115,6 @@ public class GhostAI : MonoBehaviour
                 CheckWanderArrival();
                 break;
         }
-
-
     }
 
     // =====================================
@@ -289,5 +304,44 @@ public class GhostAI : MonoBehaviour
             maximumSpeed,
             currentIntensity
         );
+    }
+
+    void CheckForObstacles()
+    {
+        // Only check while moving
+        if (agent.isStopped || !agent.hasPath)
+            return;
+
+        stuckTimer += Time.deltaTime;
+
+        // Check every few seconds
+        if (stuckTimer >= stuckCheckTime)
+        {
+            float distanceMoved = Vector3.Distance(
+                transform.position,
+                lastPosition
+            );
+
+            // Only recalculate if the ghost is stuck
+            if (distanceMoved < stuckDistance)
+            {
+                Debug.Log("Ghost is stuck! Finding another path.");
+
+                if (currentState == GhostState.MovingToTarget &&
+                    currentTarget != null)
+                {
+                    agent.SetDestination(
+                        currentTarget.transform.position
+                    );
+                }
+                else if (currentState == GhostState.MovingAway)
+                {
+                    MoveAway();
+                }
+            }
+
+            lastPosition = transform.position;
+            stuckTimer = 0f;
+        }
     }
 }
