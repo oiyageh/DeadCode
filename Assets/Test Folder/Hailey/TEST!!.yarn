@@ -17,3 +17,8 @@ title: Prize
 ---
 <<StartPrizeGame PrizeController>>
 ===
+
+title: Pong
+---
+<<StartPongGame PongHandler>>
+===

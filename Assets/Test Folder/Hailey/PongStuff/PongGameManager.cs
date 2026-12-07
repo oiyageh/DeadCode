@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class PongGameManager : MonoBehaviour
 
 {
+    public PongActiveHandler pongActiveHandler;
    public Rigidbody2D ballBody;
 public InputActionAsset inputActions;
 
@@ -21,19 +22,31 @@ public InputActionAsset inputActions;
 
       public TextMeshProUGUI scoreTextBox;
 
+    public TextMeshProUGUI pressSpace;
+
    private InputAction startAction;
 
 
    // Start is called once before the first execution of Update after the MonoBehaviour is created
    void Start()
    {
-startAction = inputActions.FindAction("Start", true);
-        startAction.Enable();   }
+        startAction = inputActions.FindAction("Start", true);
+        startAction.Enable();
+        InitializeScore();
+   }
 
 
    // Update is called once per frame
    void Update()
    {
+       if (!ballLaunched)
+        {
+            pressSpace.text = "Press SPACE to launch the ball!";
+        }
+       else
+        {
+            pressSpace.text = "";
+        }
        if (startAction.WasPressedThisFrame())
        { if(ballLaunched == false)
            {
@@ -74,9 +87,19 @@ startAction = inputActions.FindAction("Start", true);
     public void UpdateScore()
     {
         score+=100;
-        scoreTextBox.text = "Score: " + score;
+        scoreTextBox.text = "Score: " + score + "/600";
+        if (score >= 600)
+        {
+            pongActiveHandler.gameEnded = true;
+            score = 0;
+        }
     }
 
+    public void InitializeScore()
+    {
+        scoreTextBox.text = "Score: " + score + "/600";
+    }
+    
 
 }
 
