@@ -10,10 +10,41 @@ public class GhostAI : MonoBehaviour
     public float hauntDuration = 10f;
     public float wanderRadius = 10f;
 
-    [Header("Haunting Targets")]
-    public GhostHauntTarget[] targets;
+    [Header("Obstacle Avoidance")]
+    public float stuckCheckTime = 2f;
+    public float stuckDistance = 0.2f;
 
-    private GhostHauntTarget currentTarget;
+  
+    private float stuckTimer;
+    private Vector3 lastPosition;
+
+    [Header("Floating Settings")]
+    public float floatHeight = 0.5f;
+    public float floatSpeed = 2f;
+
+    private float startingY;
+
+    [Header("Haunting Targets")]
+    public HauntedProblem[] targets;
+
+    [Header("Difficulty / Intensity")]
+    public float timeToReachMaxIntensity = 600f; // 10 minutes???
+
+    [Range(0f, 1f)]
+    public float currentIntensity = 0f;
+
+    [Header("Ghost Speed")]
+    public float startingSpeed = 2f;
+    public float maximumSpeed = 6f;
+
+    [Header("Haunting Frequency")]
+    public float startingCooldown = 12f;
+    public float minimumCooldown = 3f;
+
+    private float gameTime;
+    private float nextHauntTime;
+
+    private HauntedProblem currentTarget;
 
     private enum GhostState
     {
@@ -27,23 +58,45 @@ public class GhostAI : MonoBehaviour
 
     private float hauntTimer;
 
+    // =====================================
+    // START
+    // =====================================
+
     void Start()
     {
-        if (agent == null)
-            agent = GetComponent<NavMeshAgent>();
+        agent = GetComponent<NavMeshAgent>();
 
         if (agent == null)
         {
             Debug.LogError("Ghost needs a NavMeshAgent!");
-            enabled = false;
             return;
         }
 
-        currentState = GhostState.ChoosingTarget;
+        agent.speed = startingSpeed;
+
+        // Improve obstacle avoidance
+        agent.obstacleAvoidanceType =
+            ObstacleAvoidanceType.HighQualityObstacleAvoidance;
+
+        agent.autoRepath = true;
+
+        agent.isStopped = false;
+
+        lastPosition = transform.position;
     }
+
 
     void Update()
     {
+        UpdateIntensity();
+
+        HandleFloating();
+
+        if (!agent.isActiveAndEnabled || !agent.isOnNavMesh)
+            return;
+
+        CheckForObstacles();
+
         switch (currentState)
         {
             case GhostState.ChoosingTarget:
@@ -64,13 +117,19 @@ public class GhostAI : MonoBehaviour
         }
     }
 
+    // =====================================
+    // CHOOSE RANDOM TARGET
+    // =====================================
+
     void ChooseRandomTarget()
     {
-        List<GhostHauntTarget> availableTargets =
-            new List<GhostHauntTarget>();
+        if (Time.time < nextHauntTime)
+            return;
 
-        // Find targets that have not been haunted yet.
-        foreach (GhostHauntTarget target in targets)
+        List<HauntedProblem> availableTargets =
+            new List<HauntedProblem>();
+
+        foreach (HauntedProblem target in targets)
         {
             if (target != null && !target.IsHaunted)
             {
@@ -78,28 +137,44 @@ public class GhostAI : MonoBehaviour
             }
         }
 
-        // Wait if every target already has a problem.
+        // Wait if all objects are already haunted.
         if (availableTargets.Count == 0)
+        {
+            currentTarget = null;
             return;
+        }
 
-        // Pick a random target.
-        int randomIndex = Random.Range(0, availableTargets.Count);
+        // Pick a random object.
+        int randomIndex = Random.Range(
+            0,
+            availableTargets.Count
+        );
 
         currentTarget = availableTargets[randomIndex];
 
-        // Move toward the target.
+        // Find the destination.
         Vector3 destination = currentTarget.transform.position;
 
-        if (currentTarget.hauntPoint != null)
-            destination = currentTarget.hauntPoint.position;
-
+        // Move toward the object.
         agent.isStopped = false;
-        agent.SetDestination(destination);
 
-        currentState = GhostState.MovingToTarget;
+        if (agent.SetDestination(destination))
+        {
+            currentState = GhostState.MovingToTarget;
 
-        Debug.Log("Ghost chose: " + currentTarget.gameObject.name);
+            Debug.Log(
+                "Ghost chose: " + currentTarget.gameObject.name
+            );
+        }
+        else
+        {
+            currentTarget = null;
+        }
     }
+
+    // =====================================
+    // CHECK ARRIVAL
+    // =====================================
 
     void CheckTargetArrival()
     {
@@ -110,14 +185,18 @@ public class GhostAI : MonoBehaviour
         }
 
         if (!agent.pathPending &&
+            agent.hasPath &&
             agent.remainingDistance <= agent.stoppingDistance + 0.2f)
         {
-            // Check that another event hasn't haunted this target already.
             if (!currentTarget.IsHaunted)
             {
+                agent.isStopped = true;
+
+                // Start the haunting.
                 currentTarget.StartHaunting();
 
                 hauntTimer = hauntDuration;
+
                 currentState = GhostState.Haunting;
             }
             else
@@ -128,17 +207,33 @@ public class GhostAI : MonoBehaviour
         }
     }
 
+    // =====================================
+    // HAUNT TARGET
+    // =====================================
+
     void HauntTarget()
     {
         hauntTimer -= Time.deltaTime;
 
-        // Leave after the haunting time ends.
+        // Leave after haunting for the set duration.
         if (hauntTimer <= 0)
         {
             currentTarget = null;
+
+            float currentCooldown = Mathf.Lerp(
+              startingCooldown,
+              minimumCooldown,
+              currentIntensity);
+
+            nextHauntTime = Time.time + currentCooldown;
+
             MoveAway();
         }
     }
+
+    // =====================================
+    // MOVE AWAY
+    // =====================================
 
     void MoveAway()
     {
@@ -156,6 +251,7 @@ public class GhostAI : MonoBehaviour
             NavMesh.AllAreas))
         {
             agent.isStopped = false;
+
             agent.SetDestination(hit.position);
 
             currentState = GhostState.MovingAway;
@@ -166,12 +262,86 @@ public class GhostAI : MonoBehaviour
         }
     }
 
+    // =====================================
+    // CHECK WANDER ARRIVAL
+    // =====================================
+
     void CheckWanderArrival()
     {
         if (!agent.pathPending &&
+            agent.hasPath &&
             agent.remainingDistance <= agent.stoppingDistance + 0.2f)
         {
             currentState = GhostState.ChoosingTarget;
+        }
+    }
+
+    void HandleFloating()
+    {
+        float newY = startingY +
+            Mathf.Sin(Time.time * floatSpeed) * floatHeight;
+
+        Vector3 position = transform.position;
+
+        position.y = newY;
+
+        transform.position = position;
+    }
+
+    void UpdateIntensity()
+    {
+        // Track how long the player has been playing
+        gameTime += Time.deltaTime;
+
+        // Gradually increase intensity from 0 to 1
+        currentIntensity = Mathf.Clamp01(
+            gameTime / timeToReachMaxIntensity
+        );
+
+        // Make the ghost move faster over time
+        agent.speed = Mathf.Lerp(
+            startingSpeed,
+            maximumSpeed,
+            currentIntensity
+        );
+    }
+
+    void CheckForObstacles()
+    {
+        // Only check while moving
+        if (agent.isStopped || !agent.hasPath)
+            return;
+
+        stuckTimer += Time.deltaTime;
+
+        // Check every few seconds
+        if (stuckTimer >= stuckCheckTime)
+        {
+            float distanceMoved = Vector3.Distance(
+                transform.position,
+                lastPosition
+            );
+
+            // Only recalculate if the ghost is stuck
+            if (distanceMoved < stuckDistance)
+            {
+                Debug.Log("Ghost is stuck! Finding another path.");
+
+                if (currentState == GhostState.MovingToTarget &&
+                    currentTarget != null)
+                {
+                    agent.SetDestination(
+                        currentTarget.transform.position
+                    );
+                }
+                else if (currentState == GhostState.MovingAway)
+                {
+                    MoveAway();
+                }
+            }
+
+            lastPosition = transform.position;
+            stuckTimer = 0f;
         }
     }
 }

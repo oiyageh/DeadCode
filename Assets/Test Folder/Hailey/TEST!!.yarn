@@ -1,0 +1,34 @@
+﻿title: Sorting
+---
+<<StartSortingGame sortinggametracker>>
+===
+
+title: Wires
+---
+<<StartWireGame WireManager>>
+===
+
+title: Mixing
+---
+<<StartMixingGame MixManager>>
+===
+
+title: Prize
+---
+<<StartPrizeGame PrizeController>>
+===
+
+title: Pong
+---
+<<StartPongGame PongHandler>>
+===
+
+title: LockCam
+---
+<<LockCamera Player>>
+===
+
+title: UnlockCam
+---
+<<UnlockCamera Player>>
+===

@@ -15,6 +15,8 @@ public class WIreManager : MonoBehaviour
 
     public List<Color> WireColors;
 
+    public Image background;
+
     private bool dragging;
     private bool buttonsClickable;
 
@@ -22,23 +24,20 @@ public class WIreManager : MonoBehaviour
 
     public UnityEvent OnGameWin;
     private LineRenderer currentLine;
-    [ContextMenu("Start Minigame")]
+
+    private bool minigameStarted;
+
+    //yarn command
     [YarnCommand("StartWireGame")]
-    //Call this to start the minigame!
     public void StartMinigame()
     {
+        minigameStarted = true;
         lastButtonIndex = -1;
         buttonsClickable = true;
         InitializeButtons();
     }
+    //end of yarn command
 
-    //temp; for playtesting purposes only.
-    void Start()
-    {
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-        StartMinigame();
-    }
     private void InitializeButtons()
     {
         List<Transform> tempWires = new List<Transform>();
@@ -92,6 +91,7 @@ public class WIreManager : MonoBehaviour
             currentLine.startWidth = wireWidth;
             currentLine.endWidth = wireWidth;
             currentLine.SetPosition(0, buttonSender.position);
+            currentLine.SetPosition(1, buttonSender.position);
             dragging = true;
 
             buttonSender.gameObject.GetComponent<Button>().interactable = false;
@@ -114,9 +114,8 @@ public class WIreManager : MonoBehaviour
         {
             buttonsClickable = false;
             Debug.Log("Game Won!");
-            //for playtesting purposes
-            SceneManager.UnloadScene("WireGame");
             OnGameWin?.Invoke();
+            minigameStarted = false;
         }
     }
     private bool CheckCompleted()
@@ -135,6 +134,21 @@ public class WIreManager : MonoBehaviour
 
     void Update()
     {
-        
+        if (!minigameStarted)
+        {
+            background.enabled = false;
+            foreach (Transform child in transform)
+            {
+                child.gameObject.SetActive(false);
+            }
+        }
+        else
+        {
+            background.enabled = true;
+            foreach (Transform child in transform)
+            {
+                child.gameObject.SetActive(true);
+            }
+        }
     }
 }

@@ -875,6 +875,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5604ed2372808e84f9fe8090de055010, type: 2}
   - {fileID: 11400000, guid: 456edd23ae236da4a8953fb1cb3e994c, type: 2}
   requestedPrize: {fileID: 0}
+  text: {fileID: 1045426196}
 --- !u!1 &1646207206
 GameObject:
   m_ObjectHideFlags: 0
