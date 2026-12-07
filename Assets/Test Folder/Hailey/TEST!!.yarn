@@ -22,3 +22,13 @@ title: Pong
 ---
 <<StartPongGame PongHandler>>
 ===
+
+title: LockCam
+---
+<<LockCamera Player>>
+===
+
+title: UnlockCam
+---
+<<UnlockCamera Player>>
+===
