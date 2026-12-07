@@ -32,9 +32,9 @@ public class Ingredient : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
         isDragging = true;
         transform.SetAsLastSibling();
         onClickEvents.onMouseDown?.Invoke();
-        if (gameObject.GetComponent<Image>() != null)
+        if (gameObject.GetComponent<RawImage>() != null)
         {
-            gameObject.GetComponent<Image>().raycastTarget = false;
+            gameObject.GetComponent<RawImage>().raycastTarget = false;
         }
     }
 
@@ -46,7 +46,7 @@ public class Ingredient : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
             isDragging = false;
             onClickEvents.onMouseRelease?.Invoke();
 
-            gameObject.GetComponent<Image>().raycastTarget = true;
+            gameObject.GetComponent<RawImage>().raycastTarget = true;
             if (inCookingStation) Destroy(gameObject);
         }
     }

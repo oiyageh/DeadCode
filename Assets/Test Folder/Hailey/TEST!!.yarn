@@ -1,0 +1,19 @@
+﻿title: Sorting
+---
+<<StartSortingGame sortinggametracker>>
+===
+
+title: Wires
+---
+<<StartWireGame WireManager>>
+===
+
+title: Mixing
+---
+<<StartMixingGame MixManager>>
+===
+
+title: Prize
+---
+<<StartPrizeGame PrizeController>>
+===

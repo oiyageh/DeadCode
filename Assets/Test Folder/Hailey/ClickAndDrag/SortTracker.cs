@@ -13,7 +13,8 @@ public class SortTracker : MonoBehaviour
 
     [Header("Game Canvas")]
 
-    public Canvas sortingGameCanvas;
+    public Canvas sortingGameCanvasOne;
+    public Canvas sortingGameCanvasTwo;
 
     [YarnCommand("StartSortingGame")]
     public void StartMiniGame()
@@ -26,14 +27,16 @@ public class SortTracker : MonoBehaviour
         {
             Debug.Log("Game has already started.");
         }
-        sortingGameCanvas.enabled = true;
+        sortingGameCanvasOne.enabled = true;
+        sortingGameCanvasTwo.enabled = true;
     }
 
     public void Update()
     {
         if (!gameStarted)
         {
-            sortingGameCanvas.enabled = false;
+            sortingGameCanvasOne.enabled = false;
+            sortingGameCanvasTwo.enabled = false;
             gameEnd = false;
         }
         if ((boxOne.numCaptured >= boxOne.totalToCapture) && (boxTwo.numCaptured >= boxTwo.totalToCapture))

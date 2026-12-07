@@ -1,11 +1,16 @@
 using UnityEngine;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using UnityEngine.UI;
 
 public class MixingStation : MonoBehaviour
 {
     public List<string> requiredIngredients = new List<string> { "Vodka", "Soda" };
     public List<string> placedIngredients = new List<string>();
+
+    public Button mixButton;
+
+    public bool gameEnded;
 
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -39,8 +44,12 @@ public class MixingStation : MonoBehaviour
         if (hasAllIngredients)
         {
             Debug.Log("Ingredients in! Drink is ready to mix.");
-
-            // Trigger success effect (e.g., particle effect, sound, or UI feedback)
+            mixButton.enabled = true;
         }
+    }
+
+    public void Mix()
+    {
+        Debug.Log("Drink has been mixed! Ready to serve!");
     }
 }
