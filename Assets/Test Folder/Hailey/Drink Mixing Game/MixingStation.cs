@@ -8,9 +8,13 @@ public class MixingStation : MonoBehaviour
     public List<string> requiredIngredients = new List<string> { "Vodka", "Soda" };
     public List<string> placedIngredients = new List<string>();
 
-    public Button mixButton;
+    public GameObject mixButton;
+
+    public GameObject serveButton;
 
     public bool gameEnded;
+
+    public Texture vodkaSoda;
 
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -44,12 +48,20 @@ public class MixingStation : MonoBehaviour
         if (hasAllIngredients)
         {
             Debug.Log("Ingredients in! Drink is ready to mix.");
-            mixButton.enabled = true;
+            mixButton.SetActive(true);
         }
     }
 
     public void Mix()
     {
         Debug.Log("Drink has been mixed! Ready to serve!");
+        serveButton.SetActive(true);
+        mixButton.SetActive(false);
+        gameObject.GetComponent<RawImage>().texture = vodkaSoda;
+    }
+    public void Serve()
+    {
+        Debug.Log("Drink has been served");
+        gameEnded = true;
     }
 }

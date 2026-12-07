@@ -15,6 +15,8 @@ public class PrizeMiniGameNew : MonoBehaviour
     private bool miniGameStarted = false;
     private bool playerEnded = false;
 
+    public Canvas prizeCanvas;
+
     public Prize GetRandomPrize()
     {
         return PrizeList[Random.Range(0, PrizeList.Count)];
@@ -29,6 +31,7 @@ public class PrizeMiniGameNew : MonoBehaviour
             Debug.Log("Minigame already started");
             return;
         }
+        prizeCanvas.enabled = true;
         miniGameStarted = true;
         Debug.Log("Minigame stated");
         requestedPrize = GetRandomPrize();
@@ -47,6 +50,10 @@ public class PrizeMiniGameNew : MonoBehaviour
                 playerEnded = true;
                 miniGameStarted = false;
             }
+        }
+        else
+        {
+            prizeCanvas.enabled = false;
         }
     }
 }
