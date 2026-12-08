@@ -11,7 +11,7 @@ public class PowerOutageManager : MonoBehaviour
     public static PowerOutageManager Instance;
 
     [Header("Power Settings")]
-    public int brokenLightsRequired = 3;
+    public int problemsRequired = 3;
 
     [Header("Power Outage Fog")]
     public bool useFog = true;
@@ -50,11 +50,19 @@ public class PowerOutageManager : MonoBehaviour
 
     private bool flashlightUnlocked = false;
 
-    private HashSet<HauntedProblem> brokenLights =
-        new HashSet<HauntedProblem>();
+    private HashSet<HauntedProblem> powerProblems =
+      new HashSet<HauntedProblem>();
 
     private bool playerNearby;
     private bool outageArmed = true;
+
+    [Header("Power Outage Countdown")]
+    public float outageCountdown = 10f;
+    public GameObject countdownMessage;
+    public TMPro.TMP_Text countdownText;
+
+    private Coroutine outageCountdownRoutine;
+    private bool countdownRunning = false;
 
     void Awake()
     {
@@ -73,12 +81,19 @@ public class PowerOutageManager : MonoBehaviour
             breakerOutline.SetActive(false);
 
         // Remember which lights were originally on
-        originalLightStates = new bool[roomLights.Length];
-
-        for (int i = 0; i < roomLights.Length; i++)
+        if (roomLights != null)
         {
-            if (roomLights[i] != null)
-                originalLightStates[i] = roomLights[i].enabled;
+            originalLightStates = new bool[roomLights.Length];
+
+            for (int i = 0; i < roomLights.Length; i++)
+            {
+                if (roomLights[i] != null)
+                    originalLightStates[i] = roomLights[i].enabled;
+            }
+        }
+        else
+        {
+            originalLightStates = new bool[0];
         }
 
         if (interactionPrompt != null)
@@ -103,8 +118,9 @@ public class PowerOutageManager : MonoBehaviour
     {
 
         if (flashlightUnlocked &&
-            Keyboard.current != null &&
-             Keyboard.current.fKey.wasPressedThisFrame)
+        flashlightLight != null &&
+        Keyboard.current != null &&
+        Keyboard.current.fKey.wasPressedThisFrame)
         {
             flashlightLight.enabled = !flashlightLight.enabled;
         }
@@ -123,36 +139,66 @@ public class PowerOutageManager : MonoBehaviour
     // REGISTER BROKEN LIGHT
     // =====================================
 
-    public void RegisterBrokenLight(HauntedProblem light)
+  
+
+    IEnumerator OutageCountdown()
     {
-        if (light == null)
-            return;
+        countdownRunning = true;
 
-        brokenLights.Add(light);
+        float timer = outageCountdown;
 
-        Debug.Log("Broken lights: " + brokenLights.Count);
+        if (countdownMessage != null)
+            countdownMessage.SetActive(true);
 
-        if (brokenLights.Count >= brokenLightsRequired &&
-            outageArmed)
+        while (timer > 0)
         {
-            TriggerPowerOutage();
+            // Cancel if enough lights get repaired
+            if (powerProblems.Count < problemsRequired)
+            {
+                CancelOutageCountdown();
+                yield break;
+            }
+
+            if (countdownText != null)
+                countdownText.text = "POWER FAILURE IN: " +
+                    Mathf.CeilToInt(timer);
+
+            yield return new WaitForSeconds(1f);
+
+            timer -= 1f;
         }
+
+        if (powerProblems.Count < problemsRequired)
+        {
+            CancelOutageCountdown();
+            yield break;
+        }
+
+        if (countdownMessage != null)
+            countdownMessage.SetActive(false);
+
+        countdownRunning = false;
+        outageCountdownRoutine = null;
+
+        TriggerPowerOutage();
     }
 
-    // =====================================
-    // REMOVE BROKEN LIGHT
-    // =====================================
-
-    public void RemoveBrokenLight(HauntedProblem light)
+    void CancelOutageCountdown()
     {
-        if (light == null)
-            return;
+        if (outageCountdownRoutine != null)
+        {
+            StopCoroutine(outageCountdownRoutine);
+            outageCountdownRoutine = null;
+        }
 
-        brokenLights.Remove(light);
+        countdownRunning = false;
 
-        if (brokenLights.Count < brokenLightsRequired)
-            outageArmed = true;
+        if (countdownMessage != null)
+            countdownMessage.SetActive(false);
+
+        Debug.Log("Power outage countdown cancelled!");
     }
+
 
     // =====================================
     // POWER OUTAGE
@@ -325,25 +371,39 @@ public class PowerOutageManager : MonoBehaviour
 
     public void RegisterProblem(HauntedProblem problem)
     {
-        if (problem == null) return;
+        if (problem == null)
+            return;
 
         activeProblems.Add(problem);
+        powerProblems.Add(problem);
 
-        if (problem.problemType == HauntedProblem.ProblemType.HauntedLight)
+        Debug.Log("Active power problems: " + powerProblems.Count);
+
+        if (powerProblems.Count >= problemsRequired &&
+            outageArmed &&
+            !countdownRunning &&
+            !powerOutage)
         {
-            RegisterBrokenLight(problem);
+            outageCountdownRoutine = StartCoroutine(OutageCountdown());
         }
     }
 
     public void RemoveProblem(HauntedProblem problem)
     {
-        if (problem == null) return;
+        if (problem == null)
+            return;
 
         activeProblems.Remove(problem);
+        powerProblems.Remove(problem);
 
-        if (problem.problemType == HauntedProblem.ProblemType.HauntedLight)
+        Debug.Log("Active power problems: " + powerProblems.Count);
+
+        if (powerProblems.Count < problemsRequired)
         {
-            RemoveBrokenLight(problem);
+            outageArmed = true;
+
+            if (countdownRunning)
+                CancelOutageCountdown();
         }
     }
 
