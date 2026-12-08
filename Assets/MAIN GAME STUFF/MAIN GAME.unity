@@ -33040,6 +33040,14 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 744458522027968222, guid: d6531820a4c5eb94db3f919df86f01ca, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 5605913641727124016}
+    - target: {fileID: 744458522027968222, guid: d6531820a4c5eb94db3f919df86f01ca, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: CloseSettings
+      objectReference: {fileID: 0}
     - target: {fileID: 753616146520527771, guid: d6531820a4c5eb94db3f919df86f01ca, type: 3}
       propertyPath: m_Name
       value: TempoarayText
