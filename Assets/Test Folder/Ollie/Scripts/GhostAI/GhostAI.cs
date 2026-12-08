@@ -14,7 +14,17 @@ public class GhostAI : MonoBehaviour
     public float stuckCheckTime = 2f;
     public float stuckDistance = 0.2f;
 
-  
+    [Header("Fade Settings")]
+    public Renderer ghostRenderer;
+    public float fadeSpeed = 2f;
+    public float visibleAlpha = 1f;
+    public float invisibleAlpha = 0f;
+
+    private Material ghostMaterial;
+    private float currentAlpha = 1f;
+    private float targetAlpha = 1f;
+
+
     private float stuckTimer;
     private Vector3 lastPosition;
 
@@ -83,6 +93,14 @@ public class GhostAI : MonoBehaviour
         agent.isStopped = false;
 
         lastPosition = transform.position;
+        if (ghostRenderer != null)
+        {
+            ghostMaterial = ghostRenderer.material;
+            currentAlpha = visibleAlpha;
+            targetAlpha = visibleAlpha;
+
+            SetGhostAlpha(currentAlpha);
+        }
     }
 
 
@@ -91,6 +109,8 @@ public class GhostAI : MonoBehaviour
         UpdateIntensity();
 
         HandleFloating();
+
+        HandleFade();
 
         if (!agent.isActiveAndEnabled || !agent.isOnNavMesh)
             return;
@@ -158,6 +178,8 @@ public class GhostAI : MonoBehaviour
         // Move toward the object.
         agent.isStopped = false;
 
+        FadeIn();
+
         if (agent.SetDestination(destination))
         {
             currentState = GhostState.MovingToTarget;
@@ -218,6 +240,7 @@ public class GhostAI : MonoBehaviour
         // Leave after haunting for the set duration.
         if (hauntTimer <= 0)
         {
+            FadeOut();
             currentTarget = null;
 
             float currentCooldown = Mathf.Lerp(
@@ -343,5 +366,39 @@ public class GhostAI : MonoBehaviour
             lastPosition = transform.position;
             stuckTimer = 0f;
         }
+    }
+
+    void HandleFade()
+    {
+        if (ghostMaterial == null)
+            return;
+
+        currentAlpha = Mathf.MoveTowards(
+            currentAlpha,
+            targetAlpha,
+            fadeSpeed * Time.deltaTime
+        );
+
+        SetGhostAlpha(currentAlpha);
+    }
+
+    void SetGhostAlpha(float alpha)
+    {
+        if (ghostMaterial == null)
+            return;
+
+        Color color = ghostMaterial.color;
+        color.a = alpha;
+        ghostMaterial.color = color;
+    }
+
+    void FadeOut()
+    {
+        targetAlpha = invisibleAlpha;
+    }
+
+    void FadeIn()
+    {
+        targetAlpha = visibleAlpha;
     }
 }
