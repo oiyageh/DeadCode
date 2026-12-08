@@ -29,6 +29,10 @@ public class NPCManager : MonoBehaviour
     [YarnCommand("deactivate_npc")]
     public void DeactivateNPC()
     {
+        //penny stays in the scene while moving between locations
+        if (currentNPC == Penny.gameObject)
+            return;
+
         currentNPC.SetActive(false);
     }
 
@@ -40,45 +44,47 @@ public class NPCManager : MonoBehaviour
         ().StartWalking();
     }
 
-    //for when rosaline gets back from her breal
+    //for when rosaline gets back from her break
     [YarnCommand("rosaline_complete")]
     public void RosalineReturnCompleted()
     {
         ShowTask("Go make up with Penny.");
     }
 
-[YarnCommand("penny_stage")]
-public void StageUp()
-{
-    if (Penny.pennyStage == 3)
+    [YarnCommand("penny_stage")]
+    public void StageUp()
     {
-        Penny.pennyStage++;
-        Penny.gameObject.SetActive(true);
-        ShowTask("Go make up with Penny.");
+        if (Penny.pennyStage == 3)
+        {
+            Penny.pennyStage++;
+            Penny.gameObject.SetActive(true);
+            Penny.ActiveTask = true;
+            ShowTask("Go make up with Penny.");
+        }
+        else
+        {
+            Invoke("DelayStage", 5f);
+            Debug.Log("Penny will want something in a few seconds.");
+            //number of seconds will eventually change.....
+        }
     }
-    else
-    {
-        Invoke("DelayStage", 5f);
-        Debug.Log("Penny will want something in a few seconds.");
-        //number of seconds will eventually change.....
-    }
-}
 
-[YarnCommand ("take_break")]
-public void Break()
-{
-    ShowTask("Take a break.");
-}
-
-void DelayStage()
-{
-    if (Penny.pennyStage < 4)
+    [YarnCommand("take_break")]
+    public void Break()
     {
-        Penny.pennyStage++;
-        Penny.gameObject.SetActive(true);
-        ShowTask("Penny wants something.");
+        ShowTask("Take a break.");
     }
-}
+
+    void DelayStage()
+    {
+        if (Penny.pennyStage < 4)
+        {
+            Penny.pennyStage++;
+            Penny.gameObject.SetActive(true);
+            Penny.ActiveTask = true;
+            ShowTask("Penny wants something.");
+        }
+    }
 
     [YarnCommand("penny_2_complete")]
     public void InvokeFaceless()
@@ -94,43 +100,46 @@ void DelayStage()
         Debug.Log("someone will visit the bar soon");
     }
 
-
     [YarnCommand("completed_task")]
     public void CompleteTask()
     {
+        GameObject completedNPC = currentNPC;
+
         currentNPC.GetComponent<Interactable>().TaskComplete = true;
         currentNPC.GetComponent<Interactable>().ActiveTask = false;
         activeTasks--;
 
-        if (currentNPC == Faceless.gameObject)
+        //penny walks to her next location after finishing a task
+        if (completedNPC == Penny.gameObject)
+        {
+            Penny.GetComponent<PennyMovement>().MoveAfterTask(Penny.pennyStage);
+        }
+
+        if (completedNPC == Faceless.gameObject)
         {
             StageUp();
         }
 
-        if (currentNPC == Alcoholic.gameObject)
+        if (completedNPC == Alcoholic.gameObject)
         {
             Invoke("RussellTask", 10f);
             Debug.Log("russell's task will start soon");
         }
 
-        if (currentNPC == Russell.gameObject)
+        if (completedNPC == Russell.gameObject)
         {
             Invoke("RosalineReturn", 10f);
             Debug.Log("rosaline will be back soon");
-
         }
 
-        if (currentNPC == Buyer.gameObject)
+        if (completedNPC == Buyer.gameObject)
         {
             Invoke("RosalineConcern", 10f);
             Debug.Log("rosaline will check up soon");
         }
 
         Debug.Log("task complete");
-
     }
-
-
 
     [YarnCommand("reset_text")]
     public void TextReset()
@@ -158,7 +167,6 @@ void DelayStage()
         Penny.ActiveTask = true;
         activeTasks++;
     }
-
 
     void RosalineTask()
     {

@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Yarn.Unity;
 
 public class Interactable : MonoBehaviour
@@ -28,56 +29,88 @@ public class Interactable : MonoBehaviour
     public bool idlePlayed = false;
 
     private NPCManager npcManager;
+    private bool playerNearby = false;
+    private DialogueRunner dialogueRunner;
 
     void Start()
     {
         npcManager = FindFirstObjectByType<NPCManager>();
+        dialogueRunner = FindFirstObjectByType<DialogueRunner>();
+    }
+
+    void Update()
+    {
+        if (playerNearby && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        {
+            Interact();
+        }
     }
 
     void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
-            npcManager.SetNPC(gameObject);
+            playerNearby = true;
+        }
+    }
 
-            //prevents dialogue from playing for no reason
-            if (idlePlayed && !ActiveTask && !TaskComplete && !ReturnDialogueActive && !rosalineConcerned && gameObject != npcManager.penny)
-                return;
+    void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            playerNearby = false;
+        }
+    }
 
-            string node = idleNode;
+    void Interact()
+    {
+        if (dialogueRunner.IsDialogueRunning)
+            return;
 
-            if (gameObject == npcManager.penny)
-            {
-                node = pennyNodes[pennyStage - 1];
-            }
-            else if (ReturnDialogueActive)
-            {
-                node = returnNode;
-                ReturnDialogueActive = false;
-                TaskComplete = false;
+        npcManager.SetNPC(gameObject);
+
+        //penny can only talk when her task is active
+        if (gameObject == npcManager.penny && !ActiveTask)
+            return;
+
+        //prevents dialogue from playing for no reason
+        if (idlePlayed && !ActiveTask && !TaskComplete && !ReturnDialogueActive && !rosalineConcerned)
+            return;
+
+        string node = idleNode;
+
+        if (gameObject == npcManager.penny)
+        {
+            node = pennyNodes[pennyStage - 1];
+        }
+        else if (ReturnDialogueActive)
+        {
+            node = returnNode;
+            ReturnDialogueActive = false;
+            TaskComplete = false;
+            idlePlayed = true;
+        }
+        else if (rosalineConcerned)
+        {
+            node = concernedNode;
+            rosalineConcerned = false;
+        }
+        else if (ActiveTask)
+        {
+            node = taskNode;
+        }
+        else if (TaskComplete)
+        {
+            node = completedNode;
+        }
+
+        if (!string.IsNullOrEmpty(node))
+        {
+            if (!ActiveTask && !TaskComplete)
                 idlePlayed = true;
-            }
-            else if (rosalineConcerned)
-            {
-                node = concernedNode;
-                rosalineConcerned = false;
-            }
-            else if (ActiveTask)
-            {
-                node = taskNode;
-            }
-            else if (TaskComplete)
-            {
-                node = completedNode;
-            }
 
-            if (!string.IsNullOrEmpty(node))
-            {
-                if (!ActiveTask && !TaskComplete)
-                    idlePlayed = true;
-
-                FindFirstObjectByType<DialogueRunner>().StartDialogue(node);
-            }
+            dialogueRunner.StartDialogue(node);
         }
     }
 }
+
