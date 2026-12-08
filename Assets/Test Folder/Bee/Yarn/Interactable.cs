@@ -28,12 +28,16 @@ public class Interactable : MonoBehaviour
     //prevents idle dialogue from repeating itself
     public bool idlePlayed = false;
 
+    [Header("Interaction Prompt")]
+    public GameObject interactionPrompt;
     private NPCManager npcManager;
     private bool playerNearby = false;
     private DialogueRunner dialogueRunner;
 
     void Start()
     {
+        if (interactionPrompt != null)
+            interactionPrompt.SetActive(false);
         npcManager = FindFirstObjectByType<NPCManager>();
         dialogueRunner = FindFirstObjectByType<DialogueRunner>();
     }
@@ -50,6 +54,8 @@ public class Interactable : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            if (interactionPrompt != null)
+                interactionPrompt.SetActive(true);
             playerNearby = true;
         }
     }
@@ -58,6 +64,8 @@ public class Interactable : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            if (interactionPrompt != null)
+                interactionPrompt.SetActive(false);
             playerNearby = false;
         }
     }

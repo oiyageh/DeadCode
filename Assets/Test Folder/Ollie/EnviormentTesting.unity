@@ -403,6 +403,7 @@ MonoBehaviour:
   ActiveTask: 0
   TaskComplete: 0
   idlePlayed: 0
+  interactionPrompt: {fileID: 0}
 --- !u!65 &64900153
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -812,6 +813,7 @@ MonoBehaviour:
   ActiveTask: 0
   TaskComplete: 0
   idlePlayed: 0
+  interactionPrompt: {fileID: 0}
 --- !u!65 &205098758
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1365,6 +1367,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 819646891}
+    - target: {fileID: 5367756364402033164, guid: 72122a1a65e8c904bab6a81da02528fc, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5404180031220835000, guid: 72122a1a65e8c904bab6a81da02528fc, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -2708,6 +2714,7 @@ MonoBehaviour:
   ActiveTask: 0
   TaskComplete: 0
   idlePlayed: 0
+  interactionPrompt: {fileID: 0}
 --- !u!114 &572347897
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6678,6 +6685,7 @@ MonoBehaviour:
   ActiveTask: 0
   TaskComplete: 0
   idlePlayed: 0
+  interactionPrompt: {fileID: 0}
 --- !u!1 &1497167842 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3169824973641190516, guid: c9a131a8e13938a4887d5d827606970c, type: 3}
