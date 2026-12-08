@@ -19,6 +19,7 @@ Tom: A customer needs something, you give it to 'em. Can't lose any more busines
 Tom: Keep an eye out for anything weird. You know, the usual. Lights flickering, machines jamming... I'm getting real tired of it.
 You: (It's not just faulty equipment...)
 Tom: If you see anything, fix it quickly. 
+Tom: If the power goes out again, breaker box is in the break room.
 Tom: Rosaline will lock up after you go.
 Tom: Best behavior. Seriously.
     -> Loud and clear.
@@ -43,7 +44,7 @@ Penny: This game won't turn on! Again! Why does this always happen?
 Penny: Can you fix it?
 You: I'll take a look at it. Just a second.
 Penny: Thank you!
-(wires minigame here?)
+(wire game goes here)
 Penny: Woah, you fixed it!
 Penny: Do you wanna play it with me?
 You: Sorry, Penny. I'm working.
@@ -323,8 +324,23 @@ Rosaline: Break room. Go.
 title: Buyer
 ---
 <<reset_text NPCManager>>
-hi i'm the buyer and this is my hypothetical dialogue
-bye bozo
+You: Uh... hi. Can I help you?
+???: Do you have a manager I can speak to?
+???: Perhaps the owner.
+You: The manager's not here, but you can talk to me. 
+???: No offense, but I don't think you'll be able to help me.
+-> I can try.
+-> What is it?
+???: I want to buy this building.
+???: We've already purchased some of the others along this board walk.
+(They flash a paper document at you.)
+(The offer is about five times more than you ever imagined this place was worth.)
+You: Oh.
+You: What do you want to buy it for?
+???: I don't have time to discuss this with you.
+???: The building's got good bones. 
+???: No offense, but this business doesn't seem to be thriving.
+???: Tell your boss I came by.
 <<deactivate_npc NPCManager>>
 <<completed_task NPCManager>>
 ===
