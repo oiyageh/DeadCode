@@ -194,7 +194,7 @@ Rosaline: I wanna smoke. Mind watching the bar for a few?
 Rosaline: Thanks, kid. Be right back.
 <<penny_stage NPCManager>>
 <<completed_task NPCManager>>
-<<deactivate_npc NPCManager>>
+<<walk_away NPCManager>>
 ===
 title: Rosaline_Return
 ---
