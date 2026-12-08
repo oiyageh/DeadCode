@@ -46,12 +46,35 @@ public class HauntedProblem : MonoBehaviour
     // ARCADE SETTINGS
     // =====================================
 
+    public enum ArcadeRepairType
+    {
+        HoldButton,
+        Timing
+    }
+
     [Header("Arcade Settings")]
-    public float repairTime = 4f;
+    public ArcadeRepairType arcadeRepairType;
+
     public GameObject arcadeRepairPanel;
+
+    // Hold E minigame
+    [Header("Hold E Repair")]
     public Slider arcadeRepairSlider;
+    public float repairTime = 4f;
+
+    // Timing minigame
+    [Header("Timing Repair")]
+    public RectTransform timingTrack;
+    public RectTransform timingMarker;
+    public RectTransform timingTarget;
+    public Slider timingProgressSlider;
+
+    public float timingMoveSpeed = 350f;
+    public float timingHoldDuration = 3f;
 
     private float arcadeProgress;
+    private float timingProgress;
+    private bool arcadeMinigameOpen;
 
     // =====================================
     // LIGHT REPAIR MINIGAME
@@ -103,9 +126,9 @@ public class HauntedProblem : MonoBehaviour
 
     private bool playerNearby;
     private bool minigameOpen;
-
     private bool movementWasEnabled;
     private bool cameraWasEnabled;
+    private bool controlsSaved;
 
     // =====================================
     // START
@@ -154,6 +177,8 @@ public class HauntedProblem : MonoBehaviour
 
         if (emptySocket != null)
             emptySocket.SetActive(false);
+        if (arcadeRepairPanel != null)
+            arcadeRepairPanel.SetActive(false);
 
         if (arcadeRepairSlider != null)
             arcadeRepairSlider.value = 0;
@@ -167,10 +192,14 @@ public class HauntedProblem : MonoBehaviour
     {
         HandleLightFlicker();
 
-        // Continue minigame even if player leaves trigger
         if (minigameOpen)
         {
-            HandleLightMinigame();
+            if (problemType == ProblemType.HauntedLight)
+                HandleLightMinigame();
+
+            if (problemType == ProblemType.BrokenArcade)
+                HandleArcadeMinigame();
+
             return;
         }
 
@@ -391,18 +420,7 @@ public class HauntedProblem : MonoBehaviour
 
         lightRepairPanel.SetActive(true);
 
-        // Remember original player settings
-        if (playerMovement != null)
-        {
-            movementWasEnabled = playerMovement.enabled;
-            playerMovement.enabled = false;
-        }
-
-        if (cameraLook != null)
-        {
-            cameraWasEnabled = cameraLook.enabled;
-            cameraLook.enabled = false;
-        }
+        FreezePlayerControls();
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
@@ -584,94 +602,282 @@ public class HauntedProblem : MonoBehaviour
     {
         minigameOpen = false;
 
-        // Turn the light back on
         if (targetLight != null)
             targetLight.enabled = true;
 
-        // Solve the haunting
         SolveHaunting();
 
-        // Close the repair panel
         if (lightRepairPanel != null)
             lightRepairPanel.SetActive(false);
 
-        // Restore player movement
-        if (playerMovement != null)
-            playerMovement.enabled = true;
+        RestorePlayerControls();
 
-        // Restore camera movement
-        if (cameraLook != null)
-            cameraLook.enabled = true;
-
-        // Lock cursor back to the game
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-
-        Debug.Log("Light repaired - player and camera restored!");
+        Debug.Log("Light repaired!");
     }
 
 
     // =====================================
-    // ARCADE REPAIR
+    // ARCADE INTERACTION
     // =====================================
-
 
     void HandleArcadeRepair()
     {
         if (PowerOutageManager.Instance != null &&
-    PowerOutageManager.Instance.powerOutage)
-        {
-            if (arcadeRepairPanel != null)
-                arcadeRepairPanel.SetActive(false);
-
+            PowerOutageManager.Instance.powerOutage)
             return;
-        }
 
-        if (arcadeRepairPanel != null)
-            arcadeRepairPanel.SetActive(true);
-
+        // Press E once to open the arcade minigame
         if (Keyboard.current != null &&
-            Keyboard.current.eKey.isPressed)
+            Keyboard.current.eKey.wasPressedThisFrame)
         {
-            arcadeProgress += Time.deltaTime / repairTime;
-
-            arcadeProgress = Mathf.Clamp01(arcadeProgress);
-
-            if (arcadeRepairSlider != null)
-                arcadeRepairSlider.value = arcadeProgress;
-        }
-
-        if (arcadeProgress >= 1f)
-        {
-            FinishArcadeRepair();
+            OpenArcadeMinigame();
         }
     }
 
-    void ResetArcadeMinigame()
-    {
-        // Reset progress
-        arcadeProgress = 0f;
 
-        // Reset slider
+    // =====================================
+    // OPEN ARCADE MINIGAME
+    // =====================================
+
+    void OpenArcadeMinigame()
+    {
+        if (arcadeRepairPanel == null)
+        {
+            Debug.LogError("Arcade Repair Panel is missing!");
+            return;
+        }
+
+        minigameOpen = true;
+        arcadeMinigameOpen = true;
+
+        arcadeProgress = 0f;
+        timingProgress = 0f;
+
         if (arcadeRepairSlider != null)
             arcadeRepairSlider.value = 0f;
 
-        // Hide arcade panel
+        if (timingProgressSlider != null)
+            timingProgressSlider.value = 0f;
+
+        // Reset marker position
+        if (timingMarker != null && timingTrack != null)
+            timingMarker.anchoredPosition = new Vector2(
+                -timingTrack.rect.width / 2f +
+                timingMarker.rect.width / 2f,
+                timingMarker.anchoredPosition.y
+            );
+
+        arcadeRepairPanel.SetActive(true);
+        FreezePlayerControls();
+    
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+
+    // =====================================
+    // ARCADE MINIGAME
+    // =====================================
+
+    void HandleArcadeMinigame()
+    {
+        if (!arcadeMinigameOpen || Keyboard.current == null)
+            return;
+
+        // Close minigame if a power outage happens
+        if (PowerOutageManager.Instance != null &&
+            PowerOutageManager.Instance.powerOutage)
+        {
+            CloseArcadeMinigame();
+            return;
+        }
+
+        // Choose which minigame to play
+        if (arcadeRepairType == ArcadeRepairType.HoldButton)
+        {
+            HandleHoldRepair();
+        }
+        else if (arcadeRepairType == ArcadeRepairType.Timing)
+        {
+            HandleTimingRepair();
+        }
+    }
+
+
+    // =====================================
+    // VARIANT 1: HOLD E
+    // =====================================
+
+    void HandleHoldRepair()
+    {
+        if (Keyboard.current.eKey.isPressed)
+        {
+            arcadeProgress += Time.deltaTime / repairTime;
+            arcadeProgress = Mathf.Clamp01(arcadeProgress);
+        }
+        else
+        {
+            // Lose progress when E is released
+            arcadeProgress = 0f;
+        }
+
+        if (arcadeRepairSlider != null)
+            arcadeRepairSlider.value = arcadeProgress;
+
+        if (arcadeProgress >= 1f)
+            FinishArcadeRepair();
+    }
+
+
+    // =====================================
+    // VARIANT 2: TIMING MINIGAME
+    // =====================================
+
+    void HandleTimingRepair()
+    {
+        if (timingTrack == null ||
+            timingMarker == null ||
+            timingTarget == null)
+            return;
+
+        float movement = 0f;
+
+        if (Keyboard.current.aKey.isPressed ||
+            Keyboard.current.leftArrowKey.isPressed)
+            movement -= 1f;
+
+        if (Keyboard.current.dKey.isPressed ||
+            Keyboard.current.rightArrowKey.isPressed)
+            movement += 1f;
+
+        // Move the green marker
+        float minX = -timingTrack.rect.width / 2f +
+                     timingMarker.rect.width / 2f;
+
+        float maxX = timingTrack.rect.width / 2f -
+                     timingMarker.rect.width / 2f;
+
+        Vector2 position = timingMarker.anchoredPosition;
+
+        position.x += movement * timingMoveSpeed * Time.deltaTime;
+
+        position.x = Mathf.Clamp(position.x, minX, maxX);
+
+        timingMarker.anchoredPosition = position;
+
+        // Check if marker is inside the target zone
+        float distance = Mathf.Abs(
+            timingMarker.anchoredPosition.x -
+            timingTarget.anchoredPosition.x
+        );
+
+        float allowedDistance =
+            (timingTarget.rect.width -
+             timingMarker.rect.width) / 2f;
+
+        bool insideTarget = distance <= allowedDistance;
+
+        if (insideTarget)
+        {
+            timingProgress += Time.deltaTime;
+        }
+        else
+        {
+            // Progress resets if the player leaves the target
+            timingProgress = 0f;
+        }
+
+        // Update progress slider
+        if (timingProgressSlider != null)
+        {
+            timingProgressSlider.value =
+                timingProgress / timingHoldDuration;
+        }
+
+        if (timingProgress >= timingHoldDuration)
+            FinishArcadeRepair();
+    }
+
+
+    // =====================================
+    // FINISH ARCADE REPAIR
+    // =====================================
+
+    void FinishArcadeRepair()
+    {
+        arcadeMinigameOpen = false;
+        minigameOpen = false;
+
         if (arcadeRepairPanel != null)
             arcadeRepairPanel.SetActive(false);
+
+        SolveHaunting();
+
+        RestorePlayerControls();
+
+        Debug.Log("Arcade successfully repaired!");
+    }
+
+
+    // =====================================
+    // CLOSE ARCADE MINIGAME
+    // =====================================
+
+    void CloseArcadeMinigame()
+    {
+        bool wasOpen = arcadeMinigameOpen;
+
+        arcadeMinigameOpen = false;
+        minigameOpen = false;
+
+        if (arcadeRepairPanel != null)
+            arcadeRepairPanel.SetActive(false);
+
+        arcadeProgress = 0f;
+        timingProgress = 0f;
+
+        if (arcadeRepairSlider != null)
+            arcadeRepairSlider.value = 0f;
+
+        if (timingProgressSlider != null)
+            timingProgressSlider.value = 0f;
+
+        // Only restore controls if the minigame was actually open
+        if (wasOpen)
+            RestorePlayerControls();
+    }
+
+
+
+    // =====================================
+    // RESET ARCADE MINIGAME
+    // =====================================
+
+    void ResetArcadeMinigame()
+    {
+        if (arcadeMinigameOpen)
+        {
+            CloseArcadeMinigame();
+        }
+        else
+        {
+            arcadeProgress = 0f;
+            timingProgress = 0f;
+
+            if (arcadeRepairPanel != null)
+                arcadeRepairPanel.SetActive(false);
+
+            if (arcadeRepairSlider != null)
+                arcadeRepairSlider.value = 0f;
+
+            if (timingProgressSlider != null)
+                timingProgressSlider.value = 0f;
+        }
 
         Debug.Log("Arcade minigame reset!");
     }
 
-    void FinishArcadeRepair()
-    {
-        SolveHaunting();
-
-        if (arcadeRepairSlider != null)
-            arcadeRepairSlider.value = 1;
-
-        Debug.Log("Arcade successfully repaired!");
-    }
 
     // =====================================
     // PLAYER DETECTION
@@ -693,14 +899,15 @@ public class HauntedProblem : MonoBehaviour
             {
                 ResetArcadeMinigame();
             }
-
-            if (arcadeRepairPanel != null)
-                arcadeRepairPanel.SetActive(false);
         }
     }
 
     public void ResetProblemFromOutage()
     {
+        if (problemType == ProblemType.BrokenArcade)
+        {
+            CloseArcadeMinigame();
+        }
         // Remove this problem from the meter FIRST
         if (BullshitMeter.Instance != null)
         {
@@ -744,4 +951,59 @@ public class HauntedProblem : MonoBehaviour
 
         Debug.Log("Problem reset by power outage!");
     }
+
+    // =====================================
+    // FREEZE PLAYER CONTROLS
+    // =====================================
+
+    void FreezePlayerControls()
+    {
+        // Save original states
+        if (!controlsSaved)
+        {
+            if (playerMovement != null)
+                movementWasEnabled = playerMovement.enabled;
+
+            if (cameraLook != null)
+                cameraWasEnabled = cameraLook.enabled;
+
+            controlsSaved = true;
+        }
+
+        // Disable movement
+        if (playerMovement != null)
+            playerMovement.enabled = false;
+
+        // Disable camera
+        if (cameraLook != null)
+            cameraLook.enabled = false;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+
+    // =====================================
+    // RESTORE PLAYER CONTROLS
+    // =====================================
+
+    void RestorePlayerControls()
+    {
+        if (!controlsSaved)
+            return;
+
+        if (playerMovement != null)
+            playerMovement.enabled = movementWasEnabled;
+
+        if (cameraLook != null)
+            cameraLook.enabled = cameraWasEnabled;
+
+        controlsSaved = false;
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
+        Debug.Log("Player movement and camera restored!");
+    }
+
 }
