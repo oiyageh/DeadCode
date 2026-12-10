@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using Yarn.Unity;
 
@@ -8,10 +9,11 @@ public class PongActiveHandler : MonoBehaviour
     private bool gameStarted;
     //yarn command
     [YarnCommand("StartPongGame")]
-    public void StartMinigame()
+    public IEnumerator StartMinigame()
     {
         pongGame.SetActive(true);
         gameStarted = true;
+        yield return new WaitUntil(() => !gameStarted);
     }
     //end of yarn command
 

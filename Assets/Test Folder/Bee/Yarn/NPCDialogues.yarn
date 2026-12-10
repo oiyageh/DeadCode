@@ -16,6 +16,8 @@ Tom: Of course they go and ditch us when things get hard.
 Tom: Can't blame them, huh? There's nothing worth seeing here anymore.
 Tom: Oh, whatever. Watch the floor, kid. 
 Tom: A customer needs something, you give it to 'em. Can't lose any more business.
+Tom: For one, there's a little girl standing around.
+Tom: Looks like she needs something.
 Tom: Keep an eye out for anything weird. You know, the usual. Lights flickering, machines jamming... I'm getting real tired of it.
 You: (It's not just faulty equipment...)
 Tom: If you see anything, fix it quickly. 
@@ -26,11 +28,13 @@ Tom: Best behavior. Seriously.
     -> I get it.
 Tom: See you tomorrow.
 <<walk_away NPCManager>>
+<<talk_penny NPCManager>>
 //<<deactivate_npc NPCManager>>
 
 ===
 title: Penny_1
 ---
+<<reset_text NPCManager>>
 Penny: Hi, Casey!
 You: ...
 You: Hi, Penny.

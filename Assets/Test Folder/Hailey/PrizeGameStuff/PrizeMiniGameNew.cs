@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
@@ -24,12 +25,12 @@ public class PrizeMiniGameNew : MonoBehaviour
 
     //yarn command
     [YarnCommand("StartPrizeGame")]
-    public void StartGame()
+    public IEnumerator StartGame()
     {
         if (miniGameStarted)
         {
             Debug.Log("Minigame already started");
-            return;
+            yield break;
         }
         prizeCanvas.enabled = true;
         miniGameStarted = true;
@@ -37,6 +38,7 @@ public class PrizeMiniGameNew : MonoBehaviour
         requestedPrize = GetRandomPrize();
         text.text = requestedPrize.ToString();
         Debug.Log("Requested Prize: " +  requestedPrize);
+        yield return new WaitUntil(() => !miniGameStarted);
     }
     //end of yarn command
 
