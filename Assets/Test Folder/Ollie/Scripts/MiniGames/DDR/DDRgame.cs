@@ -62,7 +62,14 @@ public class DDRGame : MonoBehaviour
 
     void Start()
     {
-        StartGame();
+        gameActive = false;
+        gameEnded = false;
+
+        if (rhythmGamePanel != null)
+            rhythmGamePanel.SetActive(false);
+
+        if (completionPanel != null)
+            completionPanel.SetActive(false);
     }
 
     void Update()
@@ -106,10 +113,20 @@ public class DDRGame : MonoBehaviour
 
         if (music != null)
         {
+            music.enabled = true;
             music.Stop();
-            music.time = 0f;
+
             music.loop = false;
+            music.volume = 1f;
+
+            music.time = 0f;
             music.Play();
+
+            Debug.Log("DDR Music Started: " + music.clip.name);
+        }
+        else
+        {
+            Debug.LogError("DDR Music AudioSource is missing!");
         }
         // Freeze player movement and camera.
         if (playerMovement != null)
@@ -306,14 +323,21 @@ public class DDRGame : MonoBehaviour
     void EndGame()
     {
         gameEnded = true;
+        gameActive = false;
+
         ClearNotes();
+
         if (finalScoreText != null)
             finalScoreText.text = "Final Score: " + score;
+
         if (completionPanel != null)
             completionPanel.SetActive(true);
-        // Unlock the mouse so the player can click Continue.
+
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+
+        // Automatically close the DDR after 3 seconds
+        Invoke(nameof(ContinueGame), 3f);
     }
 
     void ClearNotes()
@@ -328,27 +352,37 @@ public class DDRGame : MonoBehaviour
     }
 
     // Connect to the Continue button.
-    
+
     public void ContinueGame()
     {
-        Debug.Log("Continue button pressed!");
+        CancelInvoke(nameof(ContinueGame));
+
         if (music != null)
             music.Stop();
+
         gameActive = false;
         gameEnded = false;
+
         if (completionPanel != null)
             completionPanel.SetActive(false);
+
         if (rhythmGamePanel != null)
             rhythmGamePanel.SetActive(false);
-        // Restore player movement.
+
+        // Restore player movement
         if (playerMovement != null)
             playerMovement.enabled = true;
-        // Restore camera movement.
+
+        // Restore camera movement
         if (playerCamera != null)
             playerCamera.enabled = true;
-        // Lock mouse for normal gameplay.
+
+        // Lock mouse for normal gameplay
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        // Close the DDR GameObject
+        gameObject.SetActive(false);
     }
 
 }
