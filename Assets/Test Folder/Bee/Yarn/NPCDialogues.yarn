@@ -1,6 +1,8 @@
 ﻿
 title: Tom
 ---
+hi im dialogue i mean tom
+<<start_DDR DDRManager>>
 Tom: Alright, Casey. I'm finished up here for today.
 You: Your meeting is today?
 Tom: Sure is. The whole thing is just stupid.
@@ -44,7 +46,9 @@ Penny: This game won't turn on! Again! Why does this always happen?
 Penny: Can you fix it?
 You: I'll take a look at it. Just a second.
 Penny: Thank you!
-(wire game goes here)
+<<LockCamera Player>>
+<<StartWireGame WireManager>>
+<<UnlockCamera Player>>
 Penny: Woah, you fixed it!
 Penny: Do you wanna play it with me?
 You: Sorry, Penny. I'm working.
@@ -66,7 +70,9 @@ Penny: No, no! What if someone takes the prize I want before I can get it?
 You: (...There's almost no one else here.)
 You: Okay, fine. Which one do you want?
 Penny: I'll show you!
-(prize minigame here)
+<<LockCamera Player>>
+<<StartPrizeGame PrizeController>>
+<<UnlockCamera Player>>
 You: There you go. 
 Penny: Thanks!
 You: Do you need anything else? ...Before I walk away?
@@ -131,7 +137,12 @@ Penny: Haha! It's okay. I won't tell.
 You: I really am sorry, Penny.
 Penny: You already said that. 
 You: Yeah, and I'll never feel better about it.
-unfinished dialogue
+You: Don't let me get you down. 
+You: Next time, you can be just as mean right back to me.
+Penny: Are you joking?
+You: Up to you.
+You: I better get back to work.
+You: I'll see you around, Penny.
 <<buyer_task NPCManager>>
 <<deactivate_npc NPCManager>>
 
@@ -261,7 +272,9 @@ You: Sure. Unless you're a cop.
 Russell: Ha, no chance.
 Russell: I'll go easy on you, then.
 Russell: I'll have a vodka soda.
-(here lies a drink mixing game)
+<<LockCamera Player>>
+<<StartMixingGame MixManager>>
+<<UnlockCamera Player>>
 You: Here you go. I did my best.
 Russell: Hard to mess it up.
 Russell: Thanks. 
@@ -371,8 +384,9 @@ You: I'd love to keep you company, but I can't.
 (The ghost holds out their pinky. You pretend to lock yours with theirs,)
 (and insert the quarter into the machine.)
 (The gesture makes you realize they can't touch the controls.)
-(You'll have to play for them, too.)
-(pong goes here)
+<<LockCamera Player>>
+<<StartPongGame PongHandler>>
+<<UnlockCamera Player>>
 (There's no expression for you to read.)
 (But if you had to guess, you'd say they seem a bit happier.)
 ****: Thank you.
@@ -404,8 +418,4 @@ Oh, damn. I'm really that drunk?
 But I'll be back. 
 <<completed_task NPCManager>>
 <<deactivate_npc NPCManager>>
-===
-title: June
----
-//wip
 ===

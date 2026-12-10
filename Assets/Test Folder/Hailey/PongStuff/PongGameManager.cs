@@ -3,90 +3,71 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PongGameManager : MonoBehaviour
-
 {
     public PongActiveHandler pongActiveHandler;
-   public Rigidbody2D ballBody;
-public InputActionAsset inputActions;
+    public Rigidbody2D ballBody;
 
-   public float forceAmount = 10f;
+    public float forceAmount = 10f;
 
+    public int xLaunchVelocity = 20;
+    public int yLaunchVelocity = 15;
 
-   public int xLaunchVelocity = 20;
-   public int yLaunchVelocity = 15;
+    public bool ballLaunched;
 
-   public bool ballLaunched;
+    public int score;
 
-
-   public int score;
-
-      public TextMeshProUGUI scoreTextBox;
-
+    public TextMeshProUGUI scoreTextBox;
     public TextMeshProUGUI pressSpace;
 
-   private InputAction startAction;
-
-
-   // Start is called once before the first execution of Update after the MonoBehaviour is created
-   void Start()
-   {
-        startAction = inputActions.FindAction("Start", true);
-        startAction.Enable();
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
         InitializeScore();
-   }
+    }
 
-
-   // Update is called once per frame
-   void Update()
-   {
-       if (!ballLaunched)
+    // Update is called once per frame
+    void Update()
+    {
+        if (!ballLaunched)
         {
-            pressSpace.text = "Press SPACE to launch the ball!";
+            pressSpace.text = "Press E to launch the ball!";
         }
-       else
+        else
         {
             pressSpace.text = "";
         }
-       if (startAction.WasPressedThisFrame())
-       { if(ballLaunched == false)
-           {
-                 StartBall();
-                   ballLaunched = true;
-           }
 
+        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        {
+            if (ballLaunched == false)
+            {
+                StartBall();
+                ballLaunched = true;
+            }
 
-           Debug.Log("I pressed space");
-       }
-   }
+            Debug.Log("I pressed E");
+        }
+    }
 
+    private void StartBall()
+    {
+        int rand = Random.Range(0, 2);
 
+        Debug.Log("Rand returned " + rand);
 
-
-
-
-   private void StartBall()
-   {
-       int rand = Random.Range(0, 2);
-
-
-       Debug.Log("Rand returned " + rand);
-
-
-       if (rand <1)
-       {
-          ballBody.AddForce(new Vector2(-xLaunchVelocity, yLaunchVelocity) * forceAmount);
-       }
-       else
-       {
-           ballBody.AddForce(new Vector2(xLaunchVelocity, yLaunchVelocity) * forceAmount);
-       }
-
-
-   }
+        if (rand < 1)
+        {
+            ballBody.AddForce(new Vector2(-xLaunchVelocity, yLaunchVelocity) * forceAmount);
+        }
+        else
+        {
+            ballBody.AddForce(new Vector2(xLaunchVelocity, yLaunchVelocity) * forceAmount);
+        }
+    }
 
     public void UpdateScore()
     {
-        score+=100;
+        score += 100;
         scoreTextBox.text = "Score: " + score + "/600";
         if (score >= 600)
         {
@@ -99,8 +80,4 @@ public InputActionAsset inputActions;
     {
         scoreTextBox.text = "Score: " + score + "/600";
     }
-    
-
 }
-
-
