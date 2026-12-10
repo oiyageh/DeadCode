@@ -59,6 +59,8 @@ public class DDRGame : MonoBehaviour
 
     private bool gameActive = false;
     private bool gameEnded = false;
+    private double songEndTime;
+    private bool songStarted;
 
     void Start()
     {
@@ -111,22 +113,22 @@ public class DDRGame : MonoBehaviour
         if (judgmentText != null)
             judgmentText.text = "";
 
-        if (music != null)
+        if (music != null && music.clip != null)
         {
-            music.enabled = true;
-            music.Stop();
-
             music.loop = false;
-            music.volume = 1f;
-
+            music.Stop();
             music.time = 0f;
+
             music.Play();
 
-            Debug.Log("DDR Music Started: " + music.clip.name);
+            songEndTime = AudioSettings.dspTime + music.clip.length;
+            songStarted = true;
+
+            Debug.Log("DDR Song Started: " + music.clip.name);
         }
         else
         {
-            Debug.LogError("DDR Music AudioSource is missing!");
+            Debug.LogError("DDR Music or AudioClip is missing!");
         }
         // Freeze player movement and camera.
         if (playerMovement != null)
@@ -140,12 +142,12 @@ public class DDRGame : MonoBehaviour
 
     void CheckMusicEnd()
     {
-        if (music == null || music.clip == null)
+        if (!songStarted || gameEnded)
             return;
 
-        // Check if the song has completely finished.
-        if (!music.isPlaying && music.time >= music.clip.length - 0.1f)
+        if (AudioSettings.dspTime >= songEndTime)
         {
+            songStarted = false;
             EndGame();
         }
     }
@@ -368,6 +370,7 @@ public class DDRGame : MonoBehaviour
 
     public void ContinueGame()
     {
+        songStarted = false;
         CancelInvoke(nameof(ContinueGame));
 
         if (music != null)

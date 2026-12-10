@@ -39,13 +39,14 @@ public class BullshitMeter : MonoBehaviour
         npcManager = FindFirstObjectByType<NPCManager>();
     }
 
+
+
     void Update()
     {
-        // Count NPC tasks and haunted problems.
         int npcTasks = 0;
 
         if (npcManager != null)
-            npcTasks = npcManager.activeTasks;
+            npcTasks = Mathf.Max(0, npcManager.activeTasks);
 
         if (taskCountText != null)
         {
@@ -53,33 +54,38 @@ public class BullshitMeter : MonoBehaviour
                 (npcTasks + activeProblems.Count);
         }
 
-        // Calculate the target meter value.
+        // Calculate target meter value.
         float target = npcTasks * 25;
 
         foreach (HauntedProblem problem in activeProblems)
         {
             if (problem != null)
             {
-                target += problem.problemValue;
+                target += Mathf.Max(0, problem.problemValue);
             }
         }
 
-        // Keep meter within its limits.
-        target = Mathf.Clamp(target, 0, maxProblems);
+        // Keep target between 0 and 100.
+        target = Mathf.Clamp(target, 0f, maxProblems);
 
-        // Smoothly move the meter.
+        // Keep current meter within limits BEFORE moving.
+        currentProblems = Mathf.Clamp(currentProblems, 0f, maxProblems);
+
+        // Allow meter to increase AND decrease.
         currentProblems = Mathf.MoveTowards(
-    currentProblems,
-    target,
-    Time.deltaTime * meterSpeed
-);
+            currentProblems,
+            target,
+            Time.deltaTime * meterSpeed
+        );
 
-        // Never allow the meter to go below 0 or above maxProblems.
-        currentProblems = Mathf.Clamp(currentProblems, 0, maxProblems);
+        // Final safety check. Never below 0 or above maximum.
+        currentProblems = Mathf.Clamp(currentProblems, 0f, maxProblems);
 
         if (slider != null)
             slider.value = currentProblems;
     }
+
+
 
     // ADD HAUNTED PROBLEM
 

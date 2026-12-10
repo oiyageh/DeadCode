@@ -180,6 +180,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -1040,6 +1044,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
@@ -2177,6 +2185,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -3267,7 +3279,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3606550450649350823, guid: ff8620358749c1f449e01af430c5522d, type: 3}
       propertyPath: startingSpeed
-      value: 2
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 3606550450649350823, guid: ff8620358749c1f449e01af430c5522d, type: 3}
       propertyPath: stuckCheckTime
@@ -3283,7 +3295,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3606550450649350823, guid: ff8620358749c1f449e01af430c5522d, type: 3}
       propertyPath: startingCooldown
-      value: 30
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 3606550450649350823, guid: ff8620358749c1f449e01af430c5522d, type: 3}
       propertyPath: targets.Array.size
@@ -3649,6 +3661,17 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: -0.053000003, y: -0.21900001, z: -0.047000002}
   m_TimeToStationary: 0.5
+--- !u!114 &168738817 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1082772813788232369, guid: 00a379f2fe80956418359944037dbf24, type: 3}
+  m_PrefabInstance: {fileID: 1929544967}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &169420692
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3697,6 +3720,10 @@ PrefabInstance:
       propertyPath: oldBulbImage
       value: 
       objectReference: {fileID: 1545848277}
+    - target: {fileID: 4256303227602744946, guid: bd4281ff1222d5e42a2abbd9be7ca8bc, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4256303227602744946, guid: bd4281ff1222d5e42a2abbd9be7ca8bc, type: 3}
       propertyPath: playerMovement
       value: 
@@ -4132,6 +4159,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1848941057964875705, guid: 6f43ecdce0c6db241b09fc9d5b305c1b, type: 3}
+--- !u!1 &187740715 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1844156935364891501, guid: 00a379f2fe80956418359944037dbf24, type: 3}
+  m_PrefabInstance: {fileID: 1929544967}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &187905282 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1821643074215314408, guid: 63591b8e89a9d194080e3b3c7cbd95af, type: 3}
@@ -5342,6 +5374,17 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &270554962 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 889534204110114049, guid: 00a379f2fe80956418359944037dbf24, type: 3}
+  m_PrefabInstance: {fileID: 1929544967}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &278597215 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7872715445657285022, guid: 6f43ecdce0c6db241b09fc9d5b305c1b, type: 3}
@@ -5974,6 +6017,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -6148,6 +6195,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
@@ -6716,6 +6767,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1545848277}
     - target: {fileID: 4256303227602744946, guid: bd4281ff1222d5e42a2abbd9be7ca8bc, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4256303227602744946, guid: bd4281ff1222d5e42a2abbd9be7ca8bc, type: 3}
       propertyPath: playerMovement
       value: 
       objectReference: {fileID: 5605913641727124016}
@@ -7270,6 +7325,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 7770942147435233167, guid: 6f43ecdce0c6db241b09fc9d5b305c1b, type: 3}
+--- !u!224 &404047659 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 319688153014029717, guid: 00a379f2fe80956418359944037dbf24, type: 3}
+  m_PrefabInstance: {fileID: 1929544967}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &404906669
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7286,6 +7346,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
@@ -8259,6 +8323,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1545848277}
     - target: {fileID: 4256303227602744946, guid: bd4281ff1222d5e42a2abbd9be7ca8bc, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4256303227602744946, guid: bd4281ff1222d5e42a2abbd9be7ca8bc, type: 3}
       propertyPath: playerMovement
       value: 
       objectReference: {fileID: 5605913641727124016}
@@ -8498,6 +8566,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -8554,11 +8626,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -1795276242830740508, guid: 6f43ecdce0c6db241b09fc9d5b305c1b, type: 3}
---- !u!1 &454566910 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7425180363645749763, guid: 00a379f2fe80956418359944037dbf24, type: 3}
-  m_PrefabInstance: {fileID: 1929544967}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &461175111 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6268425038087609582, guid: d6531820a4c5eb94db3f919df86f01ca, type: 3}
@@ -9892,6 +9959,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
@@ -11290,6 +11361,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -11905,6 +11980,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -12209,6 +12288,17 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: -0.053000003, y: -0.21900001, z: -0.047000002}
   m_TimeToStationary: 0.5
+--- !u!114 &708317004 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4822884363517335424, guid: 00a379f2fe80956418359944037dbf24, type: 3}
+  m_PrefabInstance: {fileID: 1929544967}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &710612027 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -454175724034550002, guid: 63591b8e89a9d194080e3b3c7cbd95af, type: 3}
@@ -12579,6 +12669,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -12841,6 +12935,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -12930,6 +13028,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
@@ -13149,6 +13251,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
@@ -13667,6 +13773,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -13948,6 +14058,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
@@ -14385,6 +14499,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -14537,6 +14655,10 @@ PrefabInstance:
       propertyPath: oldBulbImage
       value: 
       objectReference: {fileID: 1545848277}
+    - target: {fileID: 4256303227602744946, guid: bd4281ff1222d5e42a2abbd9be7ca8bc, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4256303227602744946, guid: bd4281ff1222d5e42a2abbd9be7ca8bc, type: 3}
       propertyPath: playerMovement
       value: 
@@ -15180,6 +15302,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -15296,6 +15422,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
@@ -15571,6 +15701,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1545848277}
     - target: {fileID: 4256303227602744946, guid: bd4281ff1222d5e42a2abbd9be7ca8bc, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4256303227602744946, guid: bd4281ff1222d5e42a2abbd9be7ca8bc, type: 3}
       propertyPath: playerMovement
       value: 
       objectReference: {fileID: 5605913641727124016}
@@ -15711,6 +15845,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
@@ -16212,6 +16350,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -16623,6 +16765,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -16899,6 +17045,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
@@ -17998,6 +18148,17 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 6757979805487042160, guid: 6f43ecdce0c6db241b09fc9d5b305c1b, type: 3}
+--- !u!114 &1004677116 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9009529558946981063, guid: 00a379f2fe80956418359944037dbf24, type: 3}
+  m_PrefabInstance: {fileID: 1929544967}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &1010268600 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6526223092448801408, guid: 63591b8e89a9d194080e3b3c7cbd95af, type: 3}
@@ -18307,6 +18468,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
@@ -18653,6 +18818,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
@@ -19727,6 +19896,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -19874,6 +20047,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
@@ -20219,6 +20396,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1133681202}
   m_CullTransparentMesh: 1
+--- !u!1 &1135573351 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3557010582576789351, guid: 00a379f2fe80956418359944037dbf24, type: 3}
+  m_PrefabInstance: {fileID: 1929544967}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &1135693023 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4137482706714891339, guid: d6531820a4c5eb94db3f919df86f01ca, type: 3}
@@ -20845,6 +21027,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -21283,6 +21469,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
@@ -21735,6 +21925,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -22169,7 +22363,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: c224f154351b5884b9d2ca57f17a3f34, type: 3}
+  m_Resource: {fileID: 8300000, guid: 3048c6403418a644883b2bbb9ed706ca, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -22373,6 +22567,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
@@ -22734,6 +22932,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
@@ -23509,6 +23711,10 @@ PrefabInstance:
       propertyPath: oldBulbImage
       value: 
       objectReference: {fileID: 1545848277}
+    - target: {fileID: 4256303227602744946, guid: bd4281ff1222d5e42a2abbd9be7ca8bc, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4256303227602744946, guid: bd4281ff1222d5e42a2abbd9be7ca8bc, type: 3}
       propertyPath: playerMovement
       value: 
@@ -24512,6 +24718,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
@@ -26025,6 +26235,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -26285,6 +26499,10 @@ PrefabInstance:
       propertyPath: oldBulbImage
       value: 
       objectReference: {fileID: 1545848277}
+    - target: {fileID: 4256303227602744946, guid: bd4281ff1222d5e42a2abbd9be7ca8bc, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4256303227602744946, guid: bd4281ff1222d5e42a2abbd9be7ca8bc, type: 3}
       propertyPath: playerMovement
       value: 
@@ -27480,6 +27698,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
@@ -29100,6 +29322,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -29242,6 +29468,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
@@ -31073,6 +31303,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -31173,6 +31407,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
@@ -33526,6 +33764,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -33716,6 +33958,17 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0.001, y: -0.010000001, z: 0.057000004}
   m_TimeToStationary: 0.5
+--- !u!114 &1793601869 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9074124559811717695, guid: 00a379f2fe80956418359944037dbf24, type: 3}
+  m_PrefabInstance: {fileID: 1929544967}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &1794991455
 GameObject:
   m_ObjectHideFlags: 0
@@ -33983,6 +34236,14 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1497606798738558083, guid: d6531820a4c5eb94db3f919df86f01ca, type: 3}
+      propertyPath: m_MaxValue
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 1497606798738558083, guid: d6531820a4c5eb94db3f919df86f01ca, type: 3}
+      propertyPath: m_WholeNumbers
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1651036224067368420, guid: d6531820a4c5eb94db3f919df86f01ca, type: 3}
       propertyPath: m_SizeDelta.x
       value: 936.82
@@ -34099,6 +34360,14 @@ PrefabInstance:
       propertyPath: m_sharedMaterial
       value: 
       objectReference: {fileID: -859287439582631440, guid: 09ff3567ae2b648f2a0216e04e77df2f, type: 2}
+    - target: {fileID: 6863545410198665410, guid: d6531820a4c5eb94db3f919df86f01ca, type: 3}
+      propertyPath: meterSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6863545410198665410, guid: d6531820a4c5eb94db3f919df86f01ca, type: 3}
+      propertyPath: maxProblems
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 8102509177362964789, guid: d6531820a4c5eb94db3f919df86f01ca, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -34934,6 +35203,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -35699,6 +35972,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1545848277}
     - target: {fileID: 4256303227602744946, guid: bd4281ff1222d5e42a2abbd9be7ca8bc, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4256303227602744946, guid: bd4281ff1222d5e42a2abbd9be7ca8bc, type: 3}
       propertyPath: playerMovement
       value: 
       objectReference: {fileID: 5605913641727124016}
@@ -35954,6 +36231,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
@@ -36745,7 +37026,8 @@ PrefabInstance:
       propertyPath: m_sharedMaterial
       value: 
       objectReference: {fileID: -859287439582631440, guid: 09ff3567ae2b648f2a0216e04e77df2f, type: 2}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 589880576230778540, guid: 00a379f2fe80956418359944037dbf24, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -36916,6 +37198,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
@@ -37220,6 +37506,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1962565702}
   - component: {fileID: 1962565701}
+  - component: {fileID: 1962565703}
   m_Layer: 0
   m_Name: DDRManager
   m_TagString: Untagged
@@ -37239,7 +37526,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2617d8ddc1b3040999b8284cbac46cb0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  DDR: {fileID: 454566910}
+  DDR: {fileID: 1962565700}
 --- !u!4 &1962565702
 Transform:
   m_ObjectHideFlags: 0
@@ -37256,6 +37543,48 @@ Transform:
   - {fileID: 1269827295}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1962565703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1962565700}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 579b2f9187d020549b7740423a1dd723, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DDRGame
+  playerMovement: {fileID: 5605913641727124016}
+  playerCamera: {fileID: 5605913641727124016}
+  rhythmGamePanel: {fileID: 187740715}
+  completionPanel: {fileID: 1135573351}
+  notePrefab: {fileID: 1094611716560206769, guid: 73187379b95adc44baecfb94528025d2, type: 3}
+  notesParent: {fileID: 404047659}
+  arrowSprites:
+  - {fileID: 21300000, guid: 79b0da47c3c35c446a944fb455d9c1ae, type: 3}
+  - {fileID: 21300000, guid: 1c2edd37565c584448fbdc3231d9fa46, type: 3}
+  - {fileID: 21300000, guid: 0995934c85736b24195ecc96cd3cdc16, type: 3}
+  - {fileID: 21300000, guid: 8abc6b3423df7d74fa9fdd0f34f23694, type: 3}
+  laneXPositions:
+  - -240
+  - -80
+  - 80
+  - 240
+  spawnY: -400
+  targetY: 300
+  noteSpeed: 400
+  spawnInterval: 0.8
+  music: {fileID: 1269827294}
+  perfectWindow: 0.08
+  greatWindow: 0.15
+  goodWindow: 0.25
+  missWindow: 0.35
+  scoreText: {fileID: 270554962}
+  comboText: {fileID: 1004677116}
+  missText: {fileID: 708317004}
+  judgmentText: {fileID: 1793601869}
+  finalScoreText: {fileID: 168738817}
 --- !u!1 &1967770643 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1741083296138907219, guid: 63591b8e89a9d194080e3b3c7cbd95af, type: 3}
@@ -39467,6 +39796,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -40148,6 +40481,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1545848277}
     - target: {fileID: 4256303227602744946, guid: bd4281ff1222d5e42a2abbd9be7ca8bc, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4256303227602744946, guid: bd4281ff1222d5e42a2abbd9be7ca8bc, type: 3}
       propertyPath: playerMovement
       value: 
       objectReference: {fileID: 5605913641727124016}
@@ -40555,6 +40892,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -40945,6 +41286,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1810605784}
     - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2297399767109309965, guid: a801f96acc2ef6f408abfe912218bffa, type: 3}
       propertyPath: timingMarker
       value: 
       objectReference: {fileID: 1810605783}
@@ -41093,6 +41438,10 @@ PrefabInstance:
       propertyPath: timingTrack
       value: 
       objectReference: {fileID: 1810605784}
+    - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
+      propertyPath: problemValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8360234118545390584, guid: 5c46744352197bb4ab97553467a33e0f, type: 3}
       propertyPath: timingMarker
       value: 
