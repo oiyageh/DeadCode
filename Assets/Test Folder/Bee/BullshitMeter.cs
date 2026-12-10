@@ -69,37 +69,41 @@ public class BullshitMeter : MonoBehaviour
 
         // Smoothly move the meter.
         currentProblems = Mathf.MoveTowards(
-            currentProblems,
-            target,
-            Time.deltaTime * meterSpeed
-        );
+    currentProblems,
+    target,
+    Time.deltaTime * meterSpeed
+);
+
+        // Never allow the meter to go below 0 or above maxProblems.
+        currentProblems = Mathf.Clamp(currentProblems, 0, maxProblems);
 
         if (slider != null)
             slider.value = currentProblems;
     }
 
     // ADD HAUNTED PROBLEM
- 
+
+    // ADD HAUNTED PROBLEM
     public void AddProblem(HauntedProblem problem)
     {
         if (problem == null)
             return;
 
-        activeProblems.Add(problem);
-
-        Debug.Log("Added haunted problem: " + problem.gameObject.name);
+        if (activeProblems.Add(problem))
+        {
+            Debug.Log("Added haunted problem: " + problem.gameObject.name);
+        }
     }
 
     // SOLVE HAUNTED PROBLEM
-  
-
     public void SolveProblem(HauntedProblem problem)
     {
         if (problem == null)
             return;
 
-        activeProblems.Remove(problem);
-
-        Debug.Log("Solved haunted problem: " + problem.gameObject.name);
+        if (activeProblems.Remove(problem))
+        {
+            Debug.Log("Solved haunted problem: " + problem.gameObject.name);
+        }
     }
 }
