@@ -143,8 +143,8 @@ public class DDRGame : MonoBehaviour
         if (music == null || music.clip == null)
             return;
 
-        if (!music.isPlaying &&
-            music.time >= music.clip.length - 0.1f)
+        // Check if the song has completely finished.
+        if (!music.isPlaying && music.time >= music.clip.length - 0.1f)
         {
             EndGame();
         }
@@ -322,19 +322,35 @@ public class DDRGame : MonoBehaviour
 
     void EndGame()
     {
+        if (gameEnded)
+            return;
+
         gameEnded = true;
         gameActive = false;
 
+        // Remove remaining arrows.
         ClearNotes();
 
-        if (finalScoreText != null)
-            finalScoreText.text = "Final Score: " + score;
+        // Stop the music.
+        if (music != null)
+            music.Stop();
 
+        // Show final score.
+        if (finalScoreText != null)
+            finalScoreText.text =
+                "FINAL SCORE: " + score +
+                "\nMISSES: " + misses;
+
+        // Hide the actual rhythm game.
+        if (rhythmGamePanel != null)
+            rhythmGamePanel.SetActive(false);
+
+        // Show the score screen.
         if (completionPanel != null)
             completionPanel.SetActive(true);
 
-        // Automatically close after 3 seconds
-        Invoke(nameof(ContinueGame), 3f);
+        // Automatically close after 5 seconds.
+        Invoke(nameof(ContinueGame), 5f);
     }
 
     void ClearNotes()
