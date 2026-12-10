@@ -272,17 +272,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8664217007396419022, guid: 0a300b33930e4450c83f5f4b689d0b60, type: 3}
   m_PrefabInstance: {fileID: 1679260071}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &10355509 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8616623156015922627, guid: 0a300b33930e4450c83f5f4b689d0b60, type: 3}
-  m_PrefabInstance: {fileID: 1679260071}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 325690376bafd4db69b7211113152a9e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayDialogue
 --- !u!1 &13263150 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8656389525165662234, guid: 63591b8e89a9d194080e3b3c7cbd95af, type: 3}
@@ -3372,7 +3361,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 246046492161953968, guid: ff8620358749c1f449e01af430c5522d, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3119662181156760897, guid: ff8620358749c1f449e01af430c5522d, type: 3}
       propertyPath: m_Radius
@@ -4858,27 +4847,27 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: c76fa9b0682881f45980809dbfa196d8, type: 3}
       propertyPath: m_LocalScale.x
-      value: 3.50284
+      value: 3.9981415
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c76fa9b0682881f45980809dbfa196d8, type: 3}
       propertyPath: m_LocalScale.y
-      value: 3.50284
+      value: 3.9981415
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c76fa9b0682881f45980809dbfa196d8, type: 3}
       propertyPath: m_LocalScale.z
-      value: 3.50284
+      value: 3.9981415
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c76fa9b0682881f45980809dbfa196d8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 48.236
+      value: 48.136
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c76fa9b0682881f45980809dbfa196d8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -9.68
+      value: -10
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c76fa9b0682881f45980809dbfa196d8, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 244.14
+      value: 243.83
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c76fa9b0682881f45980809dbfa196d8, type: 3}
       propertyPath: m_LocalRotation.w
@@ -8682,7 +8671,7 @@ MonoBehaviour:
   Alcoholic: {fileID: 1839441745}
   Russell: {fileID: 1459722032}
   Faceless: {fileID: 788563160}
-  Buyer: {fileID: 10355509}
+  Buyer: {fileID: 230933790}
   activeTasks: 0
   pennyComplete: 0
   taskNotif: {fileID: 1449317543}
@@ -26772,27 +26761,27 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: f3702bf40b86f6d4aab11f3841c62d78, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.4729787
+      value: 1.5142204
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f3702bf40b86f6d4aab11f3841c62d78, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.4729787
+      value: 1.516161
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f3702bf40b86f6d4aab11f3841c62d78, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.4729787
+      value: 1.516161
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f3702bf40b86f6d4aab11f3841c62d78, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 56.847
+      value: 56.883
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f3702bf40b86f6d4aab11f3841c62d78, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -9.87
+      value: -9.6164
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f3702bf40b86f6d4aab11f3841c62d78, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 247.1
+      value: 246.98
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f3702bf40b86f6d4aab11f3841c62d78, type: 3}
       propertyPath: m_LocalRotation.w
@@ -26828,7 +26817,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f3702bf40b86f6d4aab11f3841c62d78, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f3702bf40b86f6d4aab11f3841c62d78, type: 3}
       propertyPath: m_TagString
