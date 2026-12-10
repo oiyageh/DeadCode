@@ -38,7 +38,7 @@ public class PlayerMovement : MonoBehaviour
         CameraObj = GetComponentInChildren<Camera>();
         // make either scenemanager or playermovemnt a singleton    <-- TO DO
         //THIS IS VERY VERY BAD
-        SceneManager.Camera = this;
+        //SceneManager.Camera = this;
 
 
         // lock the cursor and make the cursor invisibe to not dirstupt game play

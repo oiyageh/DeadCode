@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using Yarn.Unity;
 
 public class PowerOutageManager : MonoBehaviour
 {
@@ -63,6 +64,9 @@ public class PowerOutageManager : MonoBehaviour
 
     private Coroutine outageCountdownRoutine;
     private bool countdownRunning = false;
+
+    [Header("Dialogue Settings")]
+    public DialogueRunner dialogueRunner;
 
     void Awake()
     {
@@ -139,7 +143,7 @@ public class PowerOutageManager : MonoBehaviour
     // REGISTER BROKEN LIGHT
     // =====================================
 
-  
+
 
     IEnumerator OutageCountdown()
     {
@@ -152,11 +156,22 @@ public class PowerOutageManager : MonoBehaviour
 
         while (timer > 0)
         {
-            // Cancel if enough lights get repaired
+            // Cancel if enough problems get repaired
             if (powerProblems.Count < problemsRequired)
             {
                 CancelOutageCountdown();
                 yield break;
+            }
+
+            // Pause countdown during Yarn dialogue
+            if (dialogueRunner != null &&
+                dialogueRunner.IsDialogueRunning)
+            {
+                if (countdownText != null)
+                    countdownText.text = "POWER FAILURE PAUSED";
+
+                yield return null;
+                continue;
             }
 
             if (countdownText != null)
@@ -172,6 +187,14 @@ public class PowerOutageManager : MonoBehaviour
         {
             CancelOutageCountdown();
             yield break;
+        }
+
+        // Double-check dialogue before blackout
+        if (dialogueRunner != null &&
+            dialogueRunner.IsDialogueRunning)
+        {
+            while (dialogueRunner.IsDialogueRunning)
+                yield return null;
         }
 
         if (countdownMessage != null)
