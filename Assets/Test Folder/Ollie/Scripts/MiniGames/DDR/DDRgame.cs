@@ -333,10 +333,7 @@ public class DDRGame : MonoBehaviour
         if (completionPanel != null)
             completionPanel.SetActive(true);
 
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-
-        // Automatically close the DDR after 3 seconds
+        // Automatically close after 3 seconds
         Invoke(nameof(ContinueGame), 3f);
     }
 
@@ -369,20 +366,16 @@ public class DDRGame : MonoBehaviour
         if (rhythmGamePanel != null)
             rhythmGamePanel.SetActive(false);
 
-        // Restore player movement
         if (playerMovement != null)
             playerMovement.enabled = true;
 
-        // Restore camera movement
         if (playerCamera != null)
             playerCamera.enabled = true;
 
-        // Lock mouse for normal gameplay
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
-        // Close the DDR GameObject
-        gameObject.SetActive(false);
+        // Do NOT deactivate the entire DDR GameObject.
     }
 
 }

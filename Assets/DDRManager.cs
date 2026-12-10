@@ -5,17 +5,26 @@ public class DDRManager : MonoBehaviour
 {
     public GameObject DDR;
 
-    void Start()
-    {
-        DDR.SetActive(false);
-    }
-
     [YarnCommand("start_DDR")]
     public void ActivateDDR()
     {
+        if (DDR == null)
+        {
+            Debug.LogError("DDR GameObject is missing!");
+            return;
+        }
+
         DDR.SetActive(true);
 
-        // Start the rhythm game when activated
-        DDR.GetComponent<DDRGame>().StartGame();
+        DDRGame game = DDR.GetComponent<DDRGame>();
+
+        if (game != null)
+        {
+            game.StartGame();
+        }
+        else
+        {
+            Debug.LogError("DDRGame script not found!");
+        }
     }
 }
