@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -29,12 +30,13 @@ public class WIreManager : MonoBehaviour
 
     //yarn command
     [YarnCommand("StartWireGame")]
-    public void StartMinigame()
+    public IEnumerator StartMinigame()
     {
         minigameStarted = true;
         lastButtonIndex = -1;
         buttonsClickable = true;
         InitializeButtons();
+        yield return new WaitUntil(() => !minigameStarted);
     }
     //end of yarn command
 

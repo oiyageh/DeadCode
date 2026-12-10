@@ -97,7 +97,13 @@ public class NPCManager : MonoBehaviour
     [YarnCommand("take_break")]
     public void Break()
     {
-        ShowTask("Take a break.");
+        ShowTask("The game ends here for now!");
+    }
+
+    [YarnCommand("talk_penny")]
+    public void FirstTask()
+    {
+        ShowTask("Find the little girl.");
     }
 
     void DelayStage()
@@ -253,6 +259,8 @@ public class NPCManager : MonoBehaviour
             Faceless.gameObject.SetActive(true);
             Faceless.ActiveTask = true;
             activeTasks++;
+            ShowTask("You feel a new presence somewhere.");
+
         }
     }
 

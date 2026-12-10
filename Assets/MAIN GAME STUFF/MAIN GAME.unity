@@ -6235,7 +6235,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: c530e83cd5f5dcc41a400b31672637dc, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: c530e83cd5f5dcc41a400b31672637dc, type: 3}
       propertyPath: m_TagString
@@ -14572,8 +14572,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 11.82455, y: 7.672514, z: 8.556223}
-  m_Center: {x: 0.8835085, y: -0.037647754, z: -0.91904813}
+  m_Size: {x: 14.438085, y: 7.6725135, z: 10.8643055}
+  m_Center: {x: 0.7590568, y: -0.03764792, z: -2.07309}
 --- !u!195 &788563157
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -14608,7 +14608,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b418bf457f9ed479899d515da82609fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCRotation
-  player: {fileID: 0}
+  player: {fileID: 5605913641727124017}
   detectionRadius: 25
   turnSpeed: 5
   lockYAxis: 1
@@ -27148,7 +27148,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f3702bf40b86f6d4aab11f3841c62d78, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f3702bf40b86f6d4aab11f3841c62d78, type: 3}
       propertyPath: m_TagString
@@ -27299,8 +27299,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 13.69244, y: 13.008052, z: 13.08124}
-  m_Center: {x: -1.0131943, y: 6.0040264, z: -0.2678232}
+  m_Size: {x: 22.839478, y: 13.008052, z: 32.736443}
+  m_Center: {x: 0.5942986, y: 6.0040264, z: -2.7121036}
 --- !u!1 &1460168227 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -634632289231098241, guid: 63591b8e89a9d194080e3b3c7cbd95af, type: 3}

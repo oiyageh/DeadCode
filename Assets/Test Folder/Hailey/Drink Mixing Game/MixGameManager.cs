@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using Yarn.Unity;
@@ -20,19 +21,19 @@ public class MixGameManager : MonoBehaviour
     private bool gameStarted;
     //yarn command
     [YarnCommand("StartMixingGame")]
-    public void StartMinigame()
+    public IEnumerator StartMinigame()
     {
         glassTexture = emptyGlass;
         gameCanvas.enabled = true;
         mixingButton.SetActive(false);
         serveButton.SetActive(false);
         gameStarted = true;
+        yield return new WaitUntil(() => !gameStarted);
     }
     //end of yarn command
 
     void Update()
     {
-        glassTexture = glassObject.GetComponent<Texture>();
         if (!gameStarted)
         {
             gameCanvas.enabled = false;
@@ -41,6 +42,7 @@ public class MixGameManager : MonoBehaviour
         {
             gameCanvas.enabled = false;
             mixingStationScript.gameEnded = false;
+            gameStarted = false;
         }
     }
 }
