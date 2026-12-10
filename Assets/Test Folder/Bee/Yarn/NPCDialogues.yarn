@@ -1,8 +1,6 @@
 ﻿
 title: Tom
 ---
-hi im dialogue i mean tom
-<<start_DDR DDRManager>>
 Tom: Alright, Casey. I'm finished up here for today.
 You: Your meeting is today?
 Tom: Sure is. The whole thing is just stupid.
@@ -129,7 +127,7 @@ Penny: You always look pretty happy to leave, now...
 You: You'll be happy to leave anywhere that makes you clean toilets.
 You: Hopefully, you'll get a better job than me when you grow up.
 (Penny laughs. You slide a quarter into the machine.)
-(game here)
+<<start_DDR DDRManager>>
 You: You were kicking my ass.
 Penny: Bad word.
 You: From me? Never!
@@ -411,11 +409,41 @@ You: (She must've died wasted. Does she even know she's dead?)
 You: (...I don't want to think about that.)
 You: (Even if I make her a drink, she wouldn't be able to drink it.)
 You: (I have to find another way to get her to leave.)
-You: (She's so drunk, maybe I can get away with lying to her.)
-[dialogue minigame]
-Oh, damn. I'm really that drunk?
-...Okay. I'll go.
-But I'll be back. 
+You: (She's so drunk, maybe I can get away with lying to her?)
+Why are you just staring at me?
+You: Um...
+You: Well...
+Well?
+-> Serving hours are over.
+    No they're not. I saw that lady walk away just a few minutes ago.
+    You: Uh, yeah. She left because the bar is closed.
+    Do you think I'm stupid?
+    You: No, I think you're wasted.
+    That's my business.
+    You: Well, you've made it my business. 
+    You: And I'm, uh... cutting you off. 
+    Ugh. Whatever.
+-> You're too drunk. 
+    No I'm not. What would you know about being "too drunk"?
+    What are you, fifteen? Sixteen?
+    You: Hey, no! I'm--
+    You: Ugh. Okay, if you're not too drunk, then...
+    -> What year is it?
+    Easy. 1993.
+    You: Nope.
+    You: 1996.
+    You really think I'll fall for that?
+    You: I'll prove it.
+    (You pull out your driver's license...)
+    (Which was issued in 1994.)
+    ...
+    I really am drunk.
+    -> Recite the alphabet backwards, from...
+        -> R.
+        -> J.
+        Are you kidding me? I couldn't do that sober!
+        Ugh. Horrible customer service.
+        I'm out of here.
 <<completed_task NPCManager>>
 <<deactivate_npc NPCManager>>
 ===
