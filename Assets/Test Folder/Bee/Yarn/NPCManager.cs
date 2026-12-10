@@ -44,6 +44,31 @@ public class NPCManager : MonoBehaviour
         ().StartWalking();
     }
 
+    //sends russell and buyer back to their entry points
+    [YarnCommand("walk_out")]
+    public void WalkOut()
+    {
+        currentNPC.GetComponent<NPCEntryMovement>().ReturnToEntry();
+    }
+
+    //activates tasks after russell or buyer reaches their destination
+    public void NPCArrived(GameObject npc)
+    {
+        if (npc == Russell.gameObject)
+        {
+            Russell.ActiveTask = true;
+            activeTasks++;
+            ShowTask("Someone is at the bar.");
+        }
+
+        if (npc == Buyer.gameObject)
+        {
+            Buyer.ActiveTask = true;
+            activeTasks++;
+            ShowTask("Somebody's at the door.");
+        }
+    }
+
     //for when rosaline gets back from her break
     [YarnCommand("rosaline_complete")]
     public void RosalineReturnCompleted()
@@ -206,9 +231,7 @@ public class NPCManager : MonoBehaviour
         else
         {
             Russell.gameObject.SetActive(true);
-            Russell.ActiveTask = true;
-            activeTasks++;
-            ShowTask("Someone is at the bar.");
+            Russell.GetComponent<NPCEntryMovement>().WalkToDestination();
         }
     }
 
@@ -248,9 +271,7 @@ public class NPCManager : MonoBehaviour
         else
         {
             Buyer.gameObject.SetActive(true);
-            Buyer.ActiveTask = true;
-            activeTasks++;
-            ShowTask("Somebody's at the door.");
+            Buyer.GetComponent<NPCEntryMovement>().WalkToDestination();
         }
     }
 

@@ -315,8 +315,8 @@ Russell: Here's a tip.
 Ring!
 Russell: Ah, that's my phone. I better take it.
 Russell: See you around, Casey.
-<<deactivate_npc NPCManager>>
 <<completed_task NPCManager>>
+<<walk_out NPCManager>>
 
 ===
 title: Rosaline_Concern
@@ -352,8 +352,8 @@ You: What do you want to buy it for?
 ???: The building's got good bones. 
 ???: No offense, but this business doesn't seem to be thriving.
 ???: Tell your boss I came by.
-<<deactivate_npc NPCManager>>
 <<completed_task NPCManager>>
+<<walk_out NPCManager>>
 ===
 title: Faceless
 ---
