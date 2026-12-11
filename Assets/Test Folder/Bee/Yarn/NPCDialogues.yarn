@@ -335,6 +335,7 @@ Rosaline: You're pale.
 Rosaline: Break room. Go.
 <<take_break NPCManager>>
 <<completed_task NPCManager>>
+<<start_credits LoadCredits>>
 ===
 title: Buyer
 ---

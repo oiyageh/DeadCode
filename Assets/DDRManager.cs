@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using Yarn.Unity;
 
@@ -6,25 +7,16 @@ public class DDRManager : MonoBehaviour
     public GameObject DDR;
 
     [YarnCommand("start_DDR")]
-    public void ActivateDDR()
+    public IEnumerator ActivateDDR()
     {
-        if (DDR == null)
-        {
-            Debug.LogError("DDR GameObject is missing!");
-            return;
-        }
+        if (DDR == null) yield break;
 
         DDR.SetActive(true);
 
         DDRGame game = DDR.GetComponent<DDRGame>();
+        if (game == null) yield break;
 
-        if (game != null)
-        {
-            game.StartGame();
-        }
-        else
-        {
-            Debug.LogError("DDRGame script not found!");
-        }
+        game.StartGame();
+        yield return new WaitUntil(() => !DDR.activeSelf);
     }
 }
