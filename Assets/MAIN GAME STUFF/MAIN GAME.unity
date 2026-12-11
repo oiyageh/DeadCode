@@ -23595,6 +23595,10 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2958262985454349548, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: useFadeEffect
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2958262986446477831, guid: 52571f68872914e24837210513edea1d, type: 3}
       propertyPath: m_Color.a
       value: 1
@@ -38695,6 +38699,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   DDR: {fileID: 1962565700}
+  resultsScreenSeconds: 2
 --- !u!4 &1962565702
 Transform:
   m_ObjectHideFlags: 0

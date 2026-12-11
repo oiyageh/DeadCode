@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -62,10 +61,15 @@ public class DDRGame : MonoBehaviour
     private double songEndTime;
     private bool songStarted;
 
+    public bool IsFinished { get; private set; }
+    public bool HasEnded { get; private set; }
+
     void Start()
     {
         gameActive = false;
         gameEnded = false;
+        IsFinished = false;
+        HasEnded = false;
 
         if (rhythmGamePanel != null)
             rhythmGamePanel.SetActive(false);
@@ -89,7 +93,6 @@ public class DDRGame : MonoBehaviour
         CheckInput();
     }
 
-    // Automatically starts the minigame.
     public void StartGame()
     {
         score = 0;
@@ -99,6 +102,9 @@ public class DDRGame : MonoBehaviour
 
         gameEnded = false;
         gameActive = true;
+        IsFinished = false;
+        HasEnded = false;
+        songStarted = false;
 
         ClearNotes();
 
@@ -129,13 +135,16 @@ public class DDRGame : MonoBehaviour
         else
         {
             Debug.LogError("DDR Music or AudioClip is missing!");
+            EndGame();
+            return;
         }
-        // Freeze player movement and camera.
+
         if (playerMovement != null)
             playerMovement.enabled = false;
+
         if (playerCamera != null)
             playerCamera.enabled = false;
-        // Unlock mouse for the minigame.
+
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
@@ -145,7 +154,10 @@ public class DDRGame : MonoBehaviour
         if (!songStarted || gameEnded)
             return;
 
-        if (AudioSettings.dspTime >= songEndTime)
+        bool musicStopped = music != null && !music.isPlaying &&
+                            AudioSettings.dspTime >= songEndTime - music.clip.length + 0.5;
+
+        if (AudioSettings.dspTime >= songEndTime || musicStopped)
         {
             songStarted = false;
             EndGame();
@@ -329,30 +341,23 @@ public class DDRGame : MonoBehaviour
 
         gameEnded = true;
         gameActive = false;
+        HasEnded = true;
 
-        // Remove remaining arrows.
         ClearNotes();
 
-        // Stop the music.
         if (music != null)
             music.Stop();
 
-        // Show final score.
         if (finalScoreText != null)
             finalScoreText.text =
                 "FINAL SCORE: " + score +
                 "\nMISSES: " + misses;
 
-        // Hide the actual rhythm game.
         if (rhythmGamePanel != null)
             rhythmGamePanel.SetActive(false);
 
-        // Show the score screen.
         if (completionPanel != null)
             completionPanel.SetActive(true);
-
-        // Automatically close after 5 seconds.
-        Invoke(nameof(ContinueGame), 5f);
     }
 
     void ClearNotes()
@@ -366,12 +371,9 @@ public class DDRGame : MonoBehaviour
         activeNotes.Clear();
     }
 
-    // Connect to the Continue button.
-
     public void ContinueGame()
     {
         songStarted = false;
-        CancelInvoke(nameof(ContinueGame));
 
         if (music != null)
             music.Stop();
@@ -391,10 +393,6 @@ public class DDRGame : MonoBehaviour
         if (playerCamera != null)
             playerCamera.enabled = true;
 
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-
-        // Do NOT deactivate the entire DDR GameObject.
+        IsFinished = true;
     }
-
 }

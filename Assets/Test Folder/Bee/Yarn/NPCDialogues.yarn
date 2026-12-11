@@ -435,7 +435,7 @@ Well?
     What are you, fifteen? Sixteen?
     You: Hey, no! I'm--
     You: Ugh. Okay, if you're not too drunk, then...
-    -> What year is it?
+-> What year is it?
     Easy. 1993.
     You: Nope.
     You: 1996.
@@ -445,11 +445,9 @@ Well?
     (Which was issued in 1994.)
     ...
     I really am drunk.
-<<completed_task NPCManager>>
-<<deactivate_npc NPCManager>>
-    -> Recite the alphabet backwards, from...
-        -> R.
-        -> J.
+-> Recite the alphabet backwards, from...
+    -> R.
+    -> J.
         Are you kidding me? I couldn't do that sober!
         Ugh. Horrible customer service.
         I'm out of here.
