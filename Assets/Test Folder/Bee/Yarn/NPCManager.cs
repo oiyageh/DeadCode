@@ -103,7 +103,7 @@ public class NPCManager : MonoBehaviour
     [YarnCommand("talk_penny")]
     public void FirstTask()
     {
-        ShowTask("Find the little girl.");
+        ShowTask("Go find Penny.");
     }
 
     void DelayStage()
@@ -120,14 +120,14 @@ public class NPCManager : MonoBehaviour
     [YarnCommand("penny_2_complete")]
     public void InvokeFaceless()
     {
-        Invoke("FacelessTask", 10f);
+        Invoke("FacelessTask", 15f);
         Debug.Log("the faceless ghost will appear soon");
     }
 
     [YarnCommand("penny_3_complete")]
     public void InvokeAlcoholic()
     {
-        Invoke("AlcoholicTask", 10f);
+        Invoke("AlcoholicTask", 18f);
         Debug.Log("someone will visit the bar soon");
     }
 
@@ -153,19 +153,19 @@ public class NPCManager : MonoBehaviour
 
         if (completedNPC == Alcoholic.gameObject)
         {
-            Invoke("RussellTask", 10f);
+            Invoke("RussellTask", 20f);
             Debug.Log("russell's task will start soon");
         }
 
         if (completedNPC == Russell.gameObject)
         {
-            Invoke("RosalineReturn", 10f);
+            Invoke("RosalineReturn", 25f);
             Debug.Log("rosaline will be back soon");
         }
 
         if (completedNPC == Buyer.gameObject)
         {
-            Invoke("RosalineConcern", 10f);
+            Invoke("RosalineConcern", 20f);
             Debug.Log("rosaline will check up soon");
         }
 

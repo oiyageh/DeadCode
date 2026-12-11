@@ -18,6 +18,8 @@ Tom: Oh, whatever. Watch the floor, kid.
 Tom: A customer needs something, you give it to 'em. Can't lose any more business.
 Tom: For one, there's a little girl standing around.
 Tom: Looks like she needs something.
+You: Let me guess... Penny?
+Tom: I don't have time to learn names.
 Tom: Keep an eye out for anything weird. You know, the usual. Lights flickering, machines jamming... I'm getting real tired of it.
 You: (It's not just faulty equipment...)
 Tom: If you see anything, fix it quickly. 
@@ -443,6 +445,8 @@ Well?
     (Which was issued in 1994.)
     ...
     I really am drunk.
+<<completed_task NPCManager>>
+<<deactivate_npc NPCManager>>
     -> Recite the alphabet backwards, from...
         -> R.
         -> J.

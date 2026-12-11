@@ -47,8 +47,8 @@ public class PlayerMovement : MonoBehaviour
 
 
         // Set up sensitivity slider
-        sensitivitySlider.minValue = 10f;
-        sensitivitySlider.maxValue = 100f;
+        sensitivitySlider.minValue = 5f;
+        sensitivitySlider.maxValue = 300f;
         sensitivitySlider.value = 50f;
 
         sensitivitySlider.onValueChanged.AddListener(ChangeSensitivity);
