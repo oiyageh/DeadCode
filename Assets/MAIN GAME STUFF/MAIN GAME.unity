@@ -35400,6 +35400,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: 468.41
       objectReference: {fileID: 0}
+    - target: {fileID: 1740531893198774647, guid: d6531820a4c5eb94db3f919df86f01ca, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 80.000015
+      objectReference: {fileID: 0}
+    - target: {fileID: 1740531893198774647, guid: d6531820a4c5eb94db3f919df86f01ca, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 5.6286964
+      objectReference: {fileID: 0}
     - target: {fileID: 2025582854847087577, guid: d6531820a4c5eb94db3f919df86f01ca, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -35508,6 +35516,10 @@ PrefabInstance:
       propertyPath: m_sharedMaterial
       value: 
       objectReference: {fileID: -859287439582631440, guid: 09ff3567ae2b648f2a0216e04e77df2f, type: 2}
+    - target: {fileID: 6096075829866353681, guid: d6531820a4c5eb94db3f919df86f01ca, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6863545410198665410, guid: d6531820a4c5eb94db3f919df86f01ca, type: 3}
       propertyPath: meterSpeed
       value: 5
@@ -35516,6 +35528,10 @@ PrefabInstance:
       propertyPath: maxProblems
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 7963060224568331382, guid: d6531820a4c5eb94db3f919df86f01ca, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8102509177362964789, guid: d6531820a4c5eb94db3f919df86f01ca, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -35523,6 +35539,10 @@ PrefabInstance:
     - target: {fileID: 8232716280874569604, guid: d6531820a4c5eb94db3f919df86f01ca, type: 3}
       propertyPath: m_TargetGraphic
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8972159604401913882, guid: d6531820a4c5eb94db3f919df86f01ca, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -38157,6 +38177,10 @@ PrefabInstance:
     - target: {fileID: 7425180363645749763, guid: 00a379f2fe80956418359944037dbf24, type: 3}
       propertyPath: m_Name
       value: DDR
+      objectReference: {fileID: 0}
+    - target: {fileID: 7425180363645749763, guid: 00a379f2fe80956418359944037dbf24, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8764058370233806649, guid: 00a379f2fe80956418359944037dbf24, type: 3}
       propertyPath: m_SizeDelta.y
@@ -42857,6 +42881,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 786606782653811301, guid: ff450daa79d2e714da1ebb8819ff57c1, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1705074992137257902, guid: ff450daa79d2e714da1ebb8819ff57c1, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.9371
@@ -42907,7 +42935,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3530351774451001498, guid: ff450daa79d2e714da1ebb8819ff57c1, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3851404484545505118, guid: ff450daa79d2e714da1ebb8819ff57c1, type: 3}
       propertyPath: m_fontAsset
@@ -42920,6 +42948,10 @@ PrefabInstance:
     - target: {fileID: 3851404484545505118, guid: ff450daa79d2e714da1ebb8819ff57c1, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4516127569075609042, guid: ff450daa79d2e714da1ebb8819ff57c1, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5127515176698538963, guid: ff450daa79d2e714da1ebb8819ff57c1, type: 3}
       propertyPath: m_fontAsset
@@ -42993,6 +43025,10 @@ PrefabInstance:
       propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8427061824076829018, guid: ff450daa79d2e714da1ebb8819ff57c1, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -43022,8 +43058,8 @@ SceneRoots:
   - {fileID: 1409023259}
   - {fileID: 1281943306}
   - {fileID: 1108558854}
-  - {fileID: 443898389}
   - {fileID: 98542055}
   - {fileID: 442175397}
   - {fileID: 1962565702}
   - {fileID: 559682678}
+  - {fileID: 443898389}
